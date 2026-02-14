@@ -236,7 +236,7 @@ Module ModVersion
         M_PCDTM = obj.ScalarExecute(sql_query)
 
         Dim tmpDate As String = ""
-        If M_DbName.Contains("dbShivShaktiBullion") Then 'If M_DbName = "dbSTE_Demo" Then
+        If M_DbName.Contains("dbShivShaktiBullion") Or M_DbName.Contains("Demo") Then
             sql_query = "Select MiscName From tbl_MiscMaster Where MiscType = 'V'" 'JWONWOANAJ
             tmpDate = obj.ScalarExecute(sql_query)
         Else

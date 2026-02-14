@@ -19,20 +19,24 @@ Public Class FrmPurchesReport
     Private Sub gridFill()
         ds.Clear()
 
+
         sql_query = "
 SELECT *
 FROM View_POMaster
-WHERE PODate BETWEEN '" & Format(M_YrStart, "yyyy-MM-dd") & "'
-                  AND '" & Format(M_YrEnd, "yyyy-MM-dd") & "'
+WHERE cast(PODate As date) BETWEEN '" & Format(dtpF_From.Value.Date, "yyyy-MM-dd") & "'
+                  AND '" & Format(dtpF_To.Value.Date, "yyyy-MM-dd") & "'
 ORDER BY POId DESC"
         obj.LoadData(sql_query, ds)
 
         gcData.DataSource = ds.Tables(0)
-
         gvData.OptionsView.ColumnAutoWidth = False
+        gvData.BestFitMaxRowCount = -1
         gvData.BestFitColumns()
 
         gvData.Columns("POId").Visible = False
+        gvData.Columns("PONumber").Visible = False
+        gvData.Columns("POPendingQty").Visible = False
+
         gvData.Columns("LedgerId").Visible = False
         gvData.Columns("TItemId").Visible = False
         gvData.Columns("CId").Visible = False
@@ -49,19 +53,104 @@ ORDER BY POId DESC"
         gvData.Columns("ModifiedIP").Visible = False
 
         gvData.Columns("PONo").Caption = "PO No"
-        gvData.Columns("PONumber").Caption = "PO Number"
         gvData.Columns("PODate").Caption = "PO Date"
         gvData.Columns("LedgerName").Caption = "Party Name"
         gvData.Columns("ItemName").Caption = "Item Name"
         gvData.Columns("POQty").Caption = "Qty"
         gvData.Columns("PORate").Caption = "Rate"
         gvData.Columns("POTotal").Caption = "Total"
+        gvData.OptionsView.ShowFooter = True
+
+        'POQty SUM (N3)
+        gvData.Columns("POQty").DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+        gvData.Columns("POQty").DisplayFormat.FormatString = "N3"
+
+        gvData.Columns("POQty").SummaryItem.SummaryType = DevExpress.Data.SummaryItemType.Sum
+        gvData.Columns("POQty").SummaryItem.DisplayFormat = "{0:N3}"
+
+        'POTotal SUM (N2)
+        gvData.Columns("POTotal").DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+        gvData.Columns("POTotal").DisplayFormat.FormatString = "N3"
+
+        gvData.Columns("POTotal").SummaryItem.SummaryType = DevExpress.Data.SummaryItemType.Sum
+        gvData.Columns("POTotal").SummaryItem.DisplayFormat = "{0:N3}"
 
         gvData.Columns("ItemName").SummaryItem.SummaryType = DevExpress.Data.SummaryItemType.Count
         gvData.Columns("ItemName").SummaryItem.DisplayFormat = "Record: {0}"
 
-        gvData.Columns("POId").SortOrder = DevExpress.Data.ColumnSortOrder.Descending
-        RestoreLayout(gvData, "frmPurchaseOrder")
+        gvData.Columns("PODate").SortOrder = DevExpress.Data.ColumnSortOrder.Descending
+
+        RestoreLayout(gvData, "FrmPurchesReport")
+        gvData.ClearGrouping()
+        gvData.GroupSummary.Clear()
+        gvData.SortInfo.Clear()
+        gvData.GroupCount = 0
+        gvData.OptionsView.ShowGroupPanel = False
+
+
+        '================ REPORT TYPE GROUPING =================
+        Select Case cmbRptType.EditValue
+            Case "Purchase Detail Report (Party Wise)"
+                ' Customer wise
+                gvData.Columns("LedgerName").Group()
+                gvData.Columns("POTotal").DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+                gvData.Columns("POTotal").DisplayFormat.FormatString = "N3"
+                gvData.GroupSummary.Add(DevExpress.Data.SummaryItemType.Sum, "POTotal", gvData.Columns("POTotal"), " {0:N3}")
+                gvData.Columns("POQty").DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+                gvData.Columns("POQty").DisplayFormat.FormatString = "N3"
+
+                gvData.GroupSummary.Add(DevExpress.Data.SummaryItemType.Sum, "POQty", gvData.Columns("POQty"), "{0:N3}")
+
+                gvData.GroupSummary.Add(DevExpress.Data.SummaryItemType.Count, "PONumber", gvData.Columns("PONumber"), "Count : {0}")
+                gvData.ExpandAllGroups()
+            Case "Purchase Detail Report (Item Wise)"
+                ' Item wise
+                gvData.Columns("ItemName").Group()
+                gvData.Columns("POTotal").DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+                gvData.Columns("POTotal").DisplayFormat.FormatString = "N3"
+                gvData.GroupSummary.Add(DevExpress.Data.SummaryItemType.Sum, "POTotal", gvData.Columns("POTotal"), "{0:N3}")
+                gvData.Columns("POQty").DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+                gvData.Columns("POQty").DisplayFormat.FormatString = "N3"
+                gvData.GroupSummary.Add(DevExpress.Data.SummaryItemType.Sum, "POQty", gvData.Columns("POQty"), "{0:N3}")
+                gvData.GroupSummary.Add(DevExpress.Data.SummaryItemType.Count, "PONumber", gvData.Columns("PONumber"), "Count : {0}")
+                gvData.ExpandAllGroups()
+                Exit Select
+            Case "Purchase Detail Report (Date Wise)"
+                ' Date wise
+                gvData.Columns("PODate").Group()
+                gvData.Columns("POTotal").DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+                gvData.Columns("POTotal").DisplayFormat.FormatString = "N3"
+                gvData.GroupSummary.Add(DevExpress.Data.SummaryItemType.Sum, "POTotal", gvData.Columns("POTotal"), " {0:N3}")
+                gvData.Columns("POQty").DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+                gvData.Columns("POQty").DisplayFormat.FormatString = "N3"
+                gvData.GroupSummary.Add(DevExpress.Data.SummaryItemType.Sum, "POQty", gvData.Columns("POQty"), "{0:N3}")
+                gvData.GroupSummary.Add(DevExpress.Data.SummaryItemType.Count, "PONumber", gvData.Columns("PONumber"), "Count : {0}")
+                gvData.ExpandAllGroups()
+                Exit Select
+
+            Case "PO Pending Qty"
+
+                gvData.Columns("POPendingQty").Visible = True
+                gvData.Columns("POPendingQty").Caption = "Pending Qty"
+                gvData.ActiveFilterString &= IIf(gvData.ActiveFilterString <> "", " AND ", "") & "[POPendingQty] > 0"
+
+                gvData.Columns("POPendingQty").DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+                gvData.Columns("POPendingQty").DisplayFormat.FormatString = "N3"
+
+
+                gvData.OptionsView.ShowFooter = True
+                gvData.Columns("POPendingQty").SummaryItem.SummaryType = DevExpress.Data.SummaryItemType.Sum
+                gvData.Columns("POPendingQty").SummaryItem.DisplayFormat = " {0:N3}"
+                ApplyFilters()
+                Exit Select
+
+            Case Else
+                ' Detail (default) → Normal grid
+                gvData.ClearGrouping()
+                Exit Select
+        End Select
+
+        'RestoreLayout(gvData, "FrmPurchesReport" & cmbRptType.Text)
     End Sub
 
     Private Sub ComboFillItem(ByVal lkpItemName As DevExpress.XtraEditors.LookUpEdit, ByVal sql_query As String)
@@ -90,50 +179,49 @@ ORDER BY POId DESC"
     End Sub
 
 
-    Private Sub lkpItemName_EditValueChanged(sender As Object, e As EventArgs) Handles lkpItemName.EditValueChanged
-        If lkpItemName.EditValue Is Nothing Then
-            gvData.ActiveFilter.Clear()
-            Return
-        End If
-
-        Dim itemId As Integer = Convert.ToInt32(lkpItemName.EditValue)
-
-        gvData.ActiveFilterString = "[TItemId] = " & itemId
-    End Sub
-
-    Private Sub lkpVendorName_EditValueChanged(sender As Object, e As EventArgs) Handles lkpVendorName.EditValueChanged
-        If lkpVendorName.EditValue Is Nothing Then
-            gvData.ActiveFilterString = ""
-            Return
-        End If
-
-        Dim LedgerId As Integer = Convert.ToInt32(lkpVendorName.EditValue)
-
-        gvData.ActiveFilterString = "[LedgerId] = " & LedgerId
-    End Sub
 
 
-    Private Sub ForPurchesReport_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+    Private Sub ForPurchesReport_load(sender As Object, e As EventArgs) Handles MyBase.Load
         dtpF_From.Value = M_YrStart
         dtpF_To.Value = M_YrEnd
 
+        Dim dt As New DataTable
+        dt.Columns.Add("RptType")
+
+        dt.Rows.Add("Purches Detail")
+        dt.Rows.Add("Purchase Detail Report (Party Wise)")
+        dt.Rows.Add("Purchase Detail Report (Item Wise)")
+        dt.Rows.Add("Purchase Detail Report (Date Wise)")
+        dt.Rows.Add("PO Pending Qty")
+
+        cmbRptType.Properties.DataSource = dt
+        cmbRptType.Properties.DisplayMember = "RptType"
+        cmbRptType.Properties.ValueMember = "RptType"
+
+        'cmbRptType.Properties.NullText = "Select Report Type"
+
+        ' default load
         LoadTime()
     End Sub
 
     Private Sub LoadTime()
         ComboFillItem(lkpItemName, "SELECT TItemId, TItemName FROM tbl_TItemMaster ORDER BY TItemName")
         ComboFillVendor(lkpVendorName, "SELECT LedgerId, LedgerName FROM tbl_LedgerMaster WHERE G_Id = 6 ORDER BY LedgerName")
-        gridFill()
     End Sub
 
+    Private Sub btnRefresh_Click(sender As Object, e As EventArgs) Handles btnRefresh.Click
+        If cmbRptType.Text = "" Then
+            MsgBox("Please select Report Type", MsgBoxStyle.Information)
+            cmbRptType.ShowPopup()
+            Exit Sub
+        End If
 
-
-    Private Sub btnRefresh_Click(sender As Object, e As EventArgs)
         RefreshClickTime()
     End Sub
 
     Private Sub RefreshClickTime()
-        ClearSearch()
+        'ClearSearch()
         gridFill()
     End Sub
     Private Sub ClearSearch()
@@ -149,9 +237,7 @@ ORDER BY POId DESC"
     End Sub
 
     Private Sub SaveLayoutToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SaveLayoutToolStripMenuItem.Click
-
-        SaveLayout(gvData, "FrmSalesReport", Me)
-
+        SaveLayout(gvData, "FrmPurchesReport", Me)
     End Sub
 
     Private Sub RenameFiledToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RenameFiledToolStripMenuItem.Click
@@ -166,10 +252,8 @@ ORDER BY POId DESC"
         End If
     End Sub
 
-
-
     Private Sub btnExport_Click(sender As Object, e As EventArgs) Handles btnExport.Click
-        MultiFileExportToExcel()
+        dx_ExportToExcel(gvData)
     End Sub
 
     Public Sub MultiFileExportToExcel()
@@ -197,17 +281,17 @@ ORDER BY POId DESC"
         End Using
     End Sub
 
-    Private Sub btnPrint_Click(sender As Object, e As EventArgs) Handles btnPrint.Click
+    Private Sub btnPrint_Click(sender As Object, e As EventArgs) Handles btnPtint.Click
         Try
-            PreviewPrintableComponent_Pakiza(gcData, gcData.LookAndFeel)
+            PreviewPrintableComponent(gcData, gcData.LookAndFeel)
         Catch ex As Exception
             MessageBox.Show("Print Error : " & ex.Message, "Print", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Sub
 
-    Private Sub PreviewPrintableComponent_Pakiza(ByVal component As IPrintable, ByVal lookAndFeel As UserLookAndFeel)
+    Private Sub PreviewPrintableComponent(ByVal component As IPrintable, ByVal lookAndFeel As UserLookAndFeel)
         Dim pgHArea As PageHeaderArea = New PageHeaderArea()
-        pgHArea.Content.AddRange(New String() {"Pakiza", ""})
+        pgHArea.Content.AddRange(New String() {M_DbName, "ReportName: " & cmbRptType.Text})
         ' Create a link that will print a control.  
         Dim link As New PrintableComponentLink() With {
             .PrintingSystemBase = New PrintingSystem(),
@@ -220,4 +304,30 @@ ORDER BY POId DESC"
         ' Show the report. 
         link.ShowRibbonPreview(lookAndFeel)
     End Sub
+    Private Sub ApplyFilters()
+        Dim f As String = ""
+
+        If lkpItemName.EditValue IsNot Nothing AndAlso Val(lkpItemName.EditValue) <> 0 Then
+            f = "[TItemId] = " & Val(lkpItemName.EditValue)
+        End If
+
+        If lkpVendorName.EditValue IsNot Nothing AndAlso Val(lkpVendorName.EditValue) <> 0 Then
+            If f <> "" Then f &= " AND "
+            f &= "[LedgerId] = " & Val(lkpVendorName.EditValue)
+        End If
+        If cmbRptType.EditValue IsNot Nothing AndAlso cmbRptType.EditValue.ToString().Trim() = "PO Pending Qty" Then
+            If f <> "" Then f &= " AND "
+            f &= "[POPendingQty] > 0"
+        End If
+
+        gvData.ActiveFilterString = f
+    End Sub
+    Private Sub lkpItemName_EditValueChanged(sender As Object, e As EventArgs) Handles lkpItemName.EditValueChanged
+        ApplyFilters()
+    End Sub
+
+    Private Sub lkpVendorName_EditValueChanged(sender As Object, e As EventArgs) Handles lkpVendorName.EditValueChanged
+        ApplyFilters()
+    End Sub
+
 End Class

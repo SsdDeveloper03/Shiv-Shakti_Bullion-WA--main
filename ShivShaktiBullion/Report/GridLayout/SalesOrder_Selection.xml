@@ -1,0 +1,360 @@
+﻿<XtraSerializer version="1.0" application="View">
+  <property name="#LayoutVersion" />
+  <property name="OptionsView" isnull="true" iskey="true">
+    <property name="ColumnAutoWidth">false</property>
+    <property name="ShowAutoFilterRow">true</property>
+    <property name="ShowGroupPanel">false</property>
+    <property name="ShowIndicator">false</property>
+  </property>
+  <property name="ActiveFilterEnabled">true</property>
+  <property name="Columns" iskey="true" value="30">
+    <property name="Item1" isnull="true" iskey="true">
+      <property name="Name">colYN</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+      </property>
+      <property name="FieldName">YN</property>
+      <property name="ColumnEditName" />
+      <property name="VisibleIndex">0</property>
+      <property name="Visible">true</property>
+      <property name="Width">41</property>
+    </property>
+    <property name="Item2" isnull="true" iskey="true">
+      <property name="Name">colSOId</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">SOId</property>
+      <property name="ColumnEditName" />
+      <property name="Width">54</property>
+    </property>
+    <property name="Item3" isnull="true" iskey="true">
+      <property name="Name">colSONo</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">SONo</property>
+      <property name="ColumnEditName" />
+      <property name="VisibleIndex">1</property>
+      <property name="Visible">true</property>
+      <property name="Width">61</property>
+    </property>
+    <property name="Item4" isnull="true" iskey="true">
+      <property name="Name">colSONumber</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">SONumber</property>
+      <property name="ColumnEditName" />
+      <property name="Width">100</property>
+    </property>
+    <property name="Item5" isnull="true" iskey="true">
+      <property name="Name">colSODate</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">SODate</property>
+      <property name="ColumnEditName" />
+      <property name="VisibleIndex">2</property>
+      <property name="Visible">true</property>
+      <property name="Width">103</property>
+    </property>
+    <property name="Item6" isnull="true" iskey="true">
+      <property name="Name">colLedgerId</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">LedgerId</property>
+      <property name="ColumnEditName" />
+      <property name="Width">86</property>
+    </property>
+    <property name="Item7" isnull="true" iskey="true">
+      <property name="Name">colLedgerName</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">LedgerName</property>
+      <property name="ColumnEditName" />
+      <property name="VisibleIndex">3</property>
+      <property name="Visible">true</property>
+      <property name="Width">114</property>
+    </property>
+    <property name="Item8" isnull="true" iskey="true">
+      <property name="Name">colTItemId</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">TItemId</property>
+      <property name="ColumnEditName" />
+      <property name="Width">76</property>
+    </property>
+    <property name="Item9" isnull="true" iskey="true">
+      <property name="Name">colItemName</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">ItemName</property>
+      <property name="ColumnEditName" />
+      <property name="VisibleIndex">4</property>
+      <property name="Visible">true</property>
+      <property name="Width">94</property>
+    </property>
+    <property name="Item10" isnull="true" iskey="true">
+      <property name="Name">colCId</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">CId</property>
+      <property name="ColumnEditName" />
+      <property name="Width">43</property>
+    </property>
+    <property name="Item11" isnull="true" iskey="true">
+      <property name="Name">colCompanyName</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">CompanyName</property>
+      <property name="ColumnEditName" />
+      <property name="Width">143</property>
+    </property>
+    <property name="Item12" isnull="true" iskey="true">
+      <property name="Name">colSOQty</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="Caption">Qty</property>
+      <property name="FieldName">SOQty</property>
+      <property name="ColumnEditName" />
+      <property name="VisibleIndex">5</property>
+      <property name="Visible">true</property>
+      <property name="Width">82</property>
+    </property>
+    <property name="Item13" isnull="true" iskey="true">
+      <property name="Name">colSOPendingQty</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="Caption">PendingQty</property>
+      <property name="FieldName">SOPendingQty</property>
+      <property name="ColumnEditName" />
+      <property name="VisibleIndex">6</property>
+      <property name="Visible">true</property>
+      <property name="Width">90</property>
+    </property>
+    <property name="Item14" isnull="true" iskey="true">
+      <property name="Name">colSORate</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="Caption">Rate</property>
+      <property name="FieldName">SORate</property>
+      <property name="ColumnEditName" />
+      <property name="VisibleIndex">8</property>
+      <property name="Visible">true</property>
+      <property name="Width">74</property>
+    </property>
+    <property name="Item15" isnull="true" iskey="true">
+      <property name="Name">colSOTotal</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="Caption">Total</property>
+      <property name="FieldName">SOTotal</property>
+      <property name="ColumnEditName" />
+      <property name="VisibleIndex">9</property>
+      <property name="Visible">true</property>
+      <property name="Width">82</property>
+    </property>
+    <property name="Item16" isnull="true" iskey="true">
+      <property name="Name">colRemark</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">Remark</property>
+      <property name="ColumnEditName" />
+    </property>
+    <property name="Item17" isnull="true" iskey="true">
+      <property name="Name">colMappedQty</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">MappedQty</property>
+      <property name="ColumnEditName" />
+      <property name="Width">104</property>
+    </property>
+    <property name="Item18" isnull="true" iskey="true">
+      <property name="Name">colUnmappedQty</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">UnmappedQty</property>
+      <property name="ColumnEditName" />
+      <property name="Width">123</property>
+    </property>
+    <property name="Item19" isnull="true" iskey="true">
+      <property name="Name">colCreatedBy</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">CreatedBy</property>
+      <property name="ColumnEditName" />
+      <property name="Width">97</property>
+    </property>
+    <property name="Item20" isnull="true" iskey="true">
+      <property name="Name">colCreatedByName</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">CreatedByName</property>
+      <property name="ColumnEditName" />
+      <property name="Width">142</property>
+    </property>
+    <property name="Item21" isnull="true" iskey="true">
+      <property name="Name">colCreatedDtm</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">CreatedDtm</property>
+      <property name="ColumnEditName" />
+      <property name="Width">106</property>
+    </property>
+    <property name="Item22" isnull="true" iskey="true">
+      <property name="Name">colCreatedSysName</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">CreatedSysName</property>
+      <property name="ColumnEditName" />
+      <property name="Width">150</property>
+    </property>
+    <property name="Item23" isnull="true" iskey="true">
+      <property name="Name">colCreatedIP</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">CreatedIP</property>
+      <property name="ColumnEditName" />
+      <property name="Width">124</property>
+    </property>
+    <property name="Item24" isnull="true" iskey="true">
+      <property name="Name">colModifiedBy</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">ModifiedBy</property>
+      <property name="ColumnEditName" />
+      <property name="Width">102</property>
+    </property>
+    <property name="Item25" isnull="true" iskey="true">
+      <property name="Name">colModifiedByName</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">ModifiedByName</property>
+      <property name="ColumnEditName" />
+      <property name="Width">147</property>
+    </property>
+    <property name="Item26" isnull="true" iskey="true">
+      <property name="Name">colModifiedDtm</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">ModifiedDtm</property>
+      <property name="ColumnEditName" />
+      <property name="Width">111</property>
+    </property>
+    <property name="Item27" isnull="true" iskey="true">
+      <property name="Name">colModifiedSysName</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">ModifiedSysName</property>
+      <property name="ColumnEditName" />
+      <property name="Width">155</property>
+    </property>
+    <property name="Item28" isnull="true" iskey="true">
+      <property name="Name">colModifiedIP</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+        <property name="AllowEdit">false</property>
+        <property name="ReadOnly">true</property>
+      </property>
+      <property name="FieldName">ModifiedIP</property>
+      <property name="ColumnEditName" />
+      <property name="Width">98</property>
+    </property>
+    <property name="Item29" isnull="true" iskey="true">
+      <property name="Name">colIssueQty</property>
+      <property name="FieldName">IssueQty</property>
+      <property name="ColumnEditName" />
+      <property name="VisibleIndex">7</property>
+      <property name="Visible">true</property>
+      <property name="Width">84</property>
+    </property>
+    <property name="Item30" isnull="true" iskey="true">
+      <property name="Name">colIssueRemark</property>
+      <property name="OptionsColumn" isnull="true" iskey="true">
+        <property name="TabStop">false</property>
+      </property>
+      <property name="FieldName">IssueRemark</property>
+      <property name="ColumnEditName" />
+      <property name="Width">116</property>
+    </property>
+  </property>
+  <property name="ActiveFilterString" />
+  <property name="GroupSummarySortInfoState" />
+  <property name="FindFilterText" />
+  <property name="FindPanelVisible">false</property>
+</XtraSerializer>

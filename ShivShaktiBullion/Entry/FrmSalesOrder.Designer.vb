@@ -65,13 +65,13 @@ Partial Class FrmSalesOrder
         Me.dtpF_To = New System.Windows.Forms.DateTimePicker()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
+        Me.btnRefresh = New DevExpress.XtraEditors.SimpleButton()
         Me.btnExit = New DevExpress.XtraEditors.SimpleButton()
         Me.btnCancel = New DevExpress.XtraEditors.SimpleButton()
         Me.btnDelete = New DevExpress.XtraEditors.SimpleButton()
         Me.btnSave = New DevExpress.XtraEditors.SimpleButton()
         Me.btnEdit = New DevExpress.XtraEditors.SimpleButton()
         Me.btnAdd = New DevExpress.XtraEditors.SimpleButton()
-        Me.btnRefresh = New DevExpress.XtraEditors.SimpleButton()
         CType(Me.GridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.GridView2, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.GridView3, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -115,7 +115,7 @@ Partial Class FrmSalesOrder
         Me.lblTItem.AutoSize = True
         Me.lblTItem.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTItem.ForeColor = System.Drawing.Color.Black
-        Me.lblTItem.Location = New System.Drawing.Point(700, 378)
+        Me.lblTItem.Location = New System.Drawing.Point(859, 462)
         Me.lblTItem.Name = "lblTItem"
         Me.lblTItem.Size = New System.Drawing.Size(76, 14)
         Me.lblTItem.TabIndex = 305
@@ -125,21 +125,21 @@ Partial Class FrmSalesOrder
         '
         Me.txtS_ItemName.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.txtS_ItemName.Font = New System.Drawing.Font("Verdana", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtS_ItemName.Location = New System.Drawing.Point(775, 374)
+        Me.txtS_ItemName.Location = New System.Drawing.Point(941, 457)
         Me.txtS_ItemName.MaxLength = 50
         Me.txtS_ItemName.Name = "txtS_ItemName"
-        Me.txtS_ItemName.Size = New System.Drawing.Size(97, 24)
-        Me.txtS_ItemName.TabIndex = 7
+        Me.txtS_ItemName.Size = New System.Drawing.Size(81, 24)
+        Me.txtS_ItemName.TabIndex = 9
         '
         'txtS_LedgerName
         '
         Me.txtS_LedgerName.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.txtS_LedgerName.Font = New System.Drawing.Font("Verdana", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtS_LedgerName.Location = New System.Drawing.Point(598, 374)
+        Me.txtS_LedgerName.Location = New System.Drawing.Point(768, 457)
         Me.txtS_LedgerName.MaxLength = 50
         Me.txtS_LedgerName.Name = "txtS_LedgerName"
-        Me.txtS_LedgerName.Size = New System.Drawing.Size(97, 24)
-        Me.txtS_LedgerName.TabIndex = 6
+        Me.txtS_LedgerName.Size = New System.Drawing.Size(88, 24)
+        Me.txtS_LedgerName.TabIndex = 8
         '
         'lblF_LedgerName
         '
@@ -147,7 +147,7 @@ Partial Class FrmSalesOrder
         Me.lblF_LedgerName.AutoSize = True
         Me.lblF_LedgerName.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblF_LedgerName.ForeColor = System.Drawing.Color.Black
-        Me.lblF_LedgerName.Location = New System.Drawing.Point(523, 378)
+        Me.lblF_LedgerName.Location = New System.Drawing.Point(685, 462)
         Me.lblF_LedgerName.Name = "lblF_LedgerName"
         Me.lblF_LedgerName.Size = New System.Drawing.Size(80, 14)
         Me.lblF_LedgerName.TabIndex = 304
@@ -163,7 +163,7 @@ Partial Class FrmSalesOrder
         Me.gcData.LookAndFeel.UseDefaultLookAndFeel = False
         Me.gcData.MainView = Me.gvData
         Me.gcData.Name = "gcData"
-        Me.gcData.Size = New System.Drawing.Size(1131, 110)
+        Me.gcData.Size = New System.Drawing.Size(1163, 196)
         Me.gcData.TabIndex = 303
         Me.gcData.ViewCollection.AddRange(New DevExpress.XtraGrid.Views.Base.BaseView() {Me.gvData})
         '
@@ -209,11 +209,11 @@ Partial Class FrmSalesOrder
         Me.gbSales.Controls.Add(Me.lblCustomer)
         Me.gbSales.Controls.Add(Me.lblSONumber)
         Me.gbSales.Controls.Add(Me.lblSONo)
-        Me.gbSales.Location = New System.Drawing.Point(9, 3)
-        Me.gbSales.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.gbSales.Location = New System.Drawing.Point(9, 4)
+        Me.gbSales.Margin = New System.Windows.Forms.Padding(2)
         Me.gbSales.Name = "gbSales"
-        Me.gbSales.Padding = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.gbSales.Size = New System.Drawing.Size(1131, 238)
+        Me.gbSales.Padding = New System.Windows.Forms.Padding(2)
+        Me.gbSales.Size = New System.Drawing.Size(1163, 238)
         Me.gbSales.TabIndex = 0
         Me.gbSales.TabStop = False
         Me.gbSales.Text = "Sales Order"
@@ -223,12 +223,12 @@ Partial Class FrmSalesOrder
         Me.txtAddress.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.txtAddress.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtAddress.Location = New System.Drawing.Point(86, 67)
-        Me.txtAddress.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.txtAddress.Margin = New System.Windows.Forms.Padding(2)
         Me.txtAddress.Multiline = True
         Me.txtAddress.Name = "txtAddress"
         Me.txtAddress.ReadOnly = True
-        Me.txtAddress.Size = New System.Drawing.Size(311, 54)
-        Me.txtAddress.TabIndex = 4
+        Me.txtAddress.Size = New System.Drawing.Size(340, 54)
+        Me.txtAddress.TabIndex = 3
         Me.txtAddress.TabStop = False
         '
         'lblAddress
@@ -246,10 +246,10 @@ Partial Class FrmSalesOrder
         '
         Me.gcSalesQtyDetail.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.gcSalesQtyDetail.EmbeddedNavigator.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
-        Me.gcSalesQtyDetail.Location = New System.Drawing.Point(852, 13)
+        Me.gcSalesQtyDetail.EmbeddedNavigator.Margin = New System.Windows.Forms.Padding(2)
+        Me.gcSalesQtyDetail.Location = New System.Drawing.Point(884, 13)
         Me.gcSalesQtyDetail.MainView = Me.gvSalesQtyDetail
-        Me.gcSalesQtyDetail.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.gcSalesQtyDetail.Margin = New System.Windows.Forms.Padding(2)
         Me.gcSalesQtyDetail.Name = "gcSalesQtyDetail"
         Me.gcSalesQtyDetail.Size = New System.Drawing.Size(274, 220)
         Me.gcSalesQtyDetail.TabIndex = 296
@@ -266,17 +266,17 @@ Partial Class FrmSalesOrder
         '
         Me.dtpSODate.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.dtpSODate.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.dtpSODate.Location = New System.Drawing.Point(303, 16)
-        Me.dtpSODate.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.dtpSODate.Location = New System.Drawing.Point(311, 16)
+        Me.dtpSODate.Margin = New System.Windows.Forms.Padding(2)
         Me.dtpSODate.Name = "dtpSODate"
-        Me.dtpSODate.Size = New System.Drawing.Size(93, 22)
-        Me.dtpSODate.TabIndex = 2
+        Me.dtpSODate.Size = New System.Drawing.Size(115, 22)
+        Me.dtpSODate.TabIndex = 1
         '
         'lkpCustomerName
         '
         Me.lkpCustomerName.EditValue = ""
         Me.lkpCustomerName.Location = New System.Drawing.Point(86, 41)
-        Me.lkpCustomerName.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.lkpCustomerName.Margin = New System.Windows.Forms.Padding(2)
         Me.lkpCustomerName.Name = "lkpCustomerName"
         Me.lkpCustomerName.Properties.Appearance.Font = New System.Drawing.Font("Calibri", 10.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lkpCustomerName.Properties.Appearance.Options.UseFont = True
@@ -288,13 +288,13 @@ Partial Class FrmSalesOrder
         Me.lkpCustomerName.Properties.LookAndFeel.SkinName = "Office 2010 Silver"
         Me.lkpCustomerName.Properties.LookAndFeel.UseDefaultLookAndFeel = False
         Me.lkpCustomerName.Properties.NullText = ""
-        Me.lkpCustomerName.Size = New System.Drawing.Size(310, 24)
-        Me.lkpCustomerName.TabIndex = 3
+        Me.lkpCustomerName.Size = New System.Drawing.Size(340, 24)
+        Me.lkpCustomerName.TabIndex = 2
         '
         'lkpItemName
         '
         Me.lkpItemName.Location = New System.Drawing.Point(86, 124)
-        Me.lkpItemName.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.lkpItemName.Margin = New System.Windows.Forms.Padding(2)
         Me.lkpItemName.Name = "lkpItemName"
         Me.lkpItemName.Properties.Appearance.Font = New System.Drawing.Font("Calibri", 10.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lkpItemName.Properties.Appearance.Options.UseFont = True
@@ -306,14 +306,14 @@ Partial Class FrmSalesOrder
         Me.lkpItemName.Properties.LookAndFeel.SkinName = "Office 2010 Silver"
         Me.lkpItemName.Properties.LookAndFeel.UseDefaultLookAndFeel = False
         Me.lkpItemName.Properties.NullText = ""
-        Me.lkpItemName.Size = New System.Drawing.Size(310, 24)
+        Me.lkpItemName.Size = New System.Drawing.Size(340, 24)
         Me.lkpItemName.TabIndex = 4
         '
         'lblSORate
         '
         Me.lblSORate.AutoSize = True
         Me.lblSORate.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSORate.Location = New System.Drawing.Point(157, 154)
+        Me.lblSORate.Location = New System.Drawing.Point(167, 154)
         Me.lblSORate.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblSORate.Name = "lblSORate"
         Me.lblSORate.Size = New System.Drawing.Size(36, 14)
@@ -324,10 +324,10 @@ Partial Class FrmSalesOrder
         '
         Me.txtRemark.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtRemark.Location = New System.Drawing.Point(86, 175)
-        Me.txtRemark.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.txtRemark.Margin = New System.Windows.Forms.Padding(2)
         Me.txtRemark.Multiline = True
         Me.txtRemark.Name = "txtRemark"
-        Me.txtRemark.Size = New System.Drawing.Size(311, 54)
+        Me.txtRemark.Size = New System.Drawing.Size(340, 54)
         Me.txtRemark.TabIndex = 7
         '
         'lblRemark
@@ -345,11 +345,11 @@ Partial Class FrmSalesOrder
         '
         Me.txtTotalRate.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.txtTotalRate.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtTotalRate.Location = New System.Drawing.Point(328, 150)
-        Me.txtTotalRate.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.txtTotalRate.Location = New System.Drawing.Point(335, 150)
+        Me.txtTotalRate.Margin = New System.Windows.Forms.Padding(2)
         Me.txtTotalRate.Name = "txtTotalRate"
         Me.txtTotalRate.ReadOnly = True
-        Me.txtTotalRate.Size = New System.Drawing.Size(68, 22)
+        Me.txtTotalRate.Size = New System.Drawing.Size(91, 22)
         Me.txtTotalRate.TabIndex = 292
         Me.txtTotalRate.TabStop = False
         '
@@ -357,7 +357,7 @@ Partial Class FrmSalesOrder
         '
         Me.lblTotal.AutoSize = True
         Me.lblTotal.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblTotal.Location = New System.Drawing.Point(283, 153)
+        Me.lblTotal.Location = New System.Drawing.Point(293, 153)
         Me.lblTotal.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblTotal.Name = "lblTotal"
         Me.lblTotal.Size = New System.Drawing.Size(37, 14)
@@ -368,25 +368,25 @@ Partial Class FrmSalesOrder
         '
         Me.txtSOQty.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSOQty.Location = New System.Drawing.Point(86, 150)
-        Me.txtSOQty.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.txtSOQty.Margin = New System.Windows.Forms.Padding(2)
         Me.txtSOQty.Name = "txtSOQty"
-        Me.txtSOQty.Size = New System.Drawing.Size(68, 22)
+        Me.txtSOQty.Size = New System.Drawing.Size(73, 22)
         Me.txtSOQty.TabIndex = 5
         '
         'txtSORate
         '
         Me.txtSORate.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSORate.Location = New System.Drawing.Point(197, 150)
-        Me.txtSORate.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.txtSORate.Location = New System.Drawing.Point(209, 150)
+        Me.txtSORate.Margin = New System.Windows.Forms.Padding(2)
         Me.txtSORate.Name = "txtSORate"
-        Me.txtSORate.Size = New System.Drawing.Size(68, 22)
+        Me.txtSORate.Size = New System.Drawing.Size(80, 22)
         Me.txtSORate.TabIndex = 6
         '
         'txtSONumber
         '
         Me.txtSONumber.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSONumber.Location = New System.Drawing.Point(756, 19)
-        Me.txtSONumber.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.txtSONumber.Margin = New System.Windows.Forms.Padding(2)
         Me.txtSONumber.Name = "txtSONumber"
         Me.txtSONumber.Size = New System.Drawing.Size(68, 22)
         Me.txtSONumber.TabIndex = 1
@@ -397,7 +397,7 @@ Partial Class FrmSalesOrder
         Me.txtSONo.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(192, Byte), Integer))
         Me.txtSONo.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSONo.Location = New System.Drawing.Point(86, 16)
-        Me.txtSONo.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.txtSONo.Margin = New System.Windows.Forms.Padding(2)
         Me.txtSONo.Name = "txtSONo"
         Me.txtSONo.Size = New System.Drawing.Size(104, 22)
         Me.txtSONo.TabIndex = 0
@@ -409,15 +409,15 @@ Partial Class FrmSalesOrder
         Me.lblSOQty.Location = New System.Drawing.Point(14, 154)
         Me.lblSOQty.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblSOQty.Name = "lblSOQty"
-        Me.lblSOQty.Size = New System.Drawing.Size(61, 14)
+        Me.lblSOQty.Size = New System.Drawing.Size(29, 14)
         Me.lblSOQty.TabIndex = 5
-        Me.lblSOQty.Text = "Quantity"
+        Me.lblSOQty.Text = "Qty"
         '
         'lblSODate
         '
         Me.lblSODate.AutoSize = True
         Me.lblSODate.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblSODate.Location = New System.Drawing.Point(237, 20)
+        Me.lblSODate.Location = New System.Drawing.Point(248, 20)
         Me.lblSODate.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
         Me.lblSODate.Name = "lblSODate"
         Me.lblSODate.Size = New System.Drawing.Size(59, 14)
@@ -499,21 +499,21 @@ Partial Class FrmSalesOrder
         '
         Me.dtpF_From.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.dtpF_From.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.dtpF_From.Location = New System.Drawing.Point(936, 363)
-        Me.dtpF_From.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.dtpF_From.Location = New System.Drawing.Point(493, 465)
+        Me.dtpF_From.Margin = New System.Windows.Forms.Padding(2)
         Me.dtpF_From.Name = "dtpF_From"
-        Me.dtpF_From.Size = New System.Drawing.Size(92, 20)
-        Me.dtpF_From.TabIndex = 8
+        Me.dtpF_From.Size = New System.Drawing.Size(82, 20)
+        Me.dtpF_From.TabIndex = 6
         '
         'dtpF_To
         '
         Me.dtpF_To.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.dtpF_To.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.dtpF_To.Location = New System.Drawing.Point(936, 383)
-        Me.dtpF_To.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.dtpF_To.Location = New System.Drawing.Point(589, 465)
+        Me.dtpF_To.Margin = New System.Windows.Forms.Padding(2)
         Me.dtpF_To.Name = "dtpF_To"
-        Me.dtpF_To.Size = New System.Drawing.Size(92, 20)
-        Me.dtpF_To.TabIndex = 9
+        Me.dtpF_To.Size = New System.Drawing.Size(82, 20)
+        Me.dtpF_To.TabIndex = 7
         '
         'Label1
         '
@@ -521,11 +521,11 @@ Partial Class FrmSalesOrder
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.Black
-        Me.Label1.Location = New System.Drawing.Point(894, 385)
+        Me.Label1.Location = New System.Drawing.Point(588, 446)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(30, 14)
+        Me.Label1.Size = New System.Drawing.Size(25, 14)
         Me.Label1.TabIndex = 309
-        Me.Label1.Text = "To :"
+        Me.Label1.Text = "To "
         '
         'Label2
         '
@@ -533,11 +533,26 @@ Partial Class FrmSalesOrder
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.Color.Black
-        Me.Label2.Location = New System.Drawing.Point(877, 365)
+        Me.Label2.Location = New System.Drawing.Point(490, 446)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(47, 14)
+        Me.Label2.Size = New System.Drawing.Size(42, 14)
         Me.Label2.TabIndex = 310
-        Me.Label2.Text = "From :"
+        Me.Label2.Text = "From "
+        '
+        'btnRefresh
+        '
+        Me.btnRefresh.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnRefresh.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnRefresh.Appearance.Options.UseFont = True
+        Me.btnRefresh.ImageOptions.Image = CType(resources.GetObject("btnRefresh.ImageOptions.Image"), System.Drawing.Image)
+        Me.btnRefresh.Location = New System.Drawing.Point(1088, 453)
+        Me.btnRefresh.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
+        Me.btnRefresh.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
+        Me.btnRefresh.LookAndFeel.UseDefaultLookAndFeel = False
+        Me.btnRefresh.Name = "btnRefresh"
+        Me.btnRefresh.Size = New System.Drawing.Size(84, 32)
+        Me.btnRefresh.TabIndex = 10
+        Me.btnRefresh.Text = "Re&fresh"
         '
         'btnExit
         '
@@ -545,12 +560,12 @@ Partial Class FrmSalesOrder
         Me.btnExit.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnExit.Appearance.Options.UseFont = True
         Me.btnExit.ImageOptions.Image = CType(resources.GetObject("btnExit.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnExit.Location = New System.Drawing.Point(436, 370)
+        Me.btnExit.Location = New System.Drawing.Point(396, 453)
         Me.btnExit.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
         Me.btnExit.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
         Me.btnExit.LookAndFeel.UseDefaultLookAndFeel = False
         Me.btnExit.Name = "btnExit"
-        Me.btnExit.Size = New System.Drawing.Size(80, 32)
+        Me.btnExit.Size = New System.Drawing.Size(71, 32)
         Me.btnExit.TabIndex = 5
         Me.btnExit.Text = "Cl&ose"
         '
@@ -560,12 +575,12 @@ Partial Class FrmSalesOrder
         Me.btnCancel.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnCancel.Appearance.Options.UseFont = True
         Me.btnCancel.ImageOptions.Image = CType(resources.GetObject("btnCancel.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnCancel.Location = New System.Drawing.Point(345, 370)
+        Me.btnCancel.Location = New System.Drawing.Point(319, 453)
         Me.btnCancel.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
         Me.btnCancel.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
         Me.btnCancel.LookAndFeel.UseDefaultLookAndFeel = False
         Me.btnCancel.Name = "btnCancel"
-        Me.btnCancel.Size = New System.Drawing.Size(85, 32)
+        Me.btnCancel.Size = New System.Drawing.Size(71, 32)
         Me.btnCancel.TabIndex = 4
         Me.btnCancel.Text = "&Cancel"
         '
@@ -575,12 +590,12 @@ Partial Class FrmSalesOrder
         Me.btnDelete.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnDelete.Appearance.Options.UseFont = True
         Me.btnDelete.ImageOptions.Image = CType(resources.GetObject("btnDelete.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnDelete.Location = New System.Drawing.Point(254, 370)
+        Me.btnDelete.Location = New System.Drawing.Point(241, 453)
         Me.btnDelete.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
         Me.btnDelete.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
         Me.btnDelete.LookAndFeel.UseDefaultLookAndFeel = False
         Me.btnDelete.Name = "btnDelete"
-        Me.btnDelete.Size = New System.Drawing.Size(85, 32)
+        Me.btnDelete.Size = New System.Drawing.Size(71, 32)
         Me.btnDelete.TabIndex = 3
         Me.btnDelete.Text = "&Delete"
         '
@@ -590,12 +605,12 @@ Partial Class FrmSalesOrder
         Me.btnSave.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnSave.Appearance.Options.UseFont = True
         Me.btnSave.ImageOptions.Image = CType(resources.GetObject("btnSave.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnSave.Location = New System.Drawing.Point(173, 370)
+        Me.btnSave.Location = New System.Drawing.Point(164, 453)
         Me.btnSave.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
         Me.btnSave.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
         Me.btnSave.LookAndFeel.UseDefaultLookAndFeel = False
         Me.btnSave.Name = "btnSave"
-        Me.btnSave.Size = New System.Drawing.Size(75, 32)
+        Me.btnSave.Size = New System.Drawing.Size(71, 32)
         Me.btnSave.TabIndex = 2
         Me.btnSave.Text = "&Save"
         '
@@ -605,12 +620,12 @@ Partial Class FrmSalesOrder
         Me.btnEdit.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnEdit.Appearance.Options.UseFont = True
         Me.btnEdit.ImageOptions.Image = CType(resources.GetObject("btnEdit.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnEdit.Location = New System.Drawing.Point(92, 370)
+        Me.btnEdit.Location = New System.Drawing.Point(87, 453)
         Me.btnEdit.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
         Me.btnEdit.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
         Me.btnEdit.LookAndFeel.UseDefaultLookAndFeel = False
         Me.btnEdit.Name = "btnEdit"
-        Me.btnEdit.Size = New System.Drawing.Size(75, 32)
+        Me.btnEdit.Size = New System.Drawing.Size(71, 32)
         Me.btnEdit.TabIndex = 1
         Me.btnEdit.Text = "&Edit"
         '
@@ -620,35 +635,20 @@ Partial Class FrmSalesOrder
         Me.btnAdd.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnAdd.Appearance.Options.UseFont = True
         Me.btnAdd.ImageOptions.Image = CType(resources.GetObject("btnAdd.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnAdd.Location = New System.Drawing.Point(11, 370)
+        Me.btnAdd.Location = New System.Drawing.Point(10, 453)
         Me.btnAdd.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
         Me.btnAdd.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
         Me.btnAdd.LookAndFeel.UseDefaultLookAndFeel = False
         Me.btnAdd.Name = "btnAdd"
-        Me.btnAdd.Size = New System.Drawing.Size(75, 32)
+        Me.btnAdd.Size = New System.Drawing.Size(71, 32)
         Me.btnAdd.TabIndex = 0
         Me.btnAdd.Text = "&New"
-        '
-        'btnRefresh
-        '
-        Me.btnRefresh.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnRefresh.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnRefresh.Appearance.Options.UseFont = True
-        Me.btnRefresh.ImageOptions.Image = CType(resources.GetObject("btnRefresh.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnRefresh.Location = New System.Drawing.Point(1050, 370)
-        Me.btnRefresh.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
-        Me.btnRefresh.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
-        Me.btnRefresh.LookAndFeel.UseDefaultLookAndFeel = False
-        Me.btnRefresh.Name = "btnRefresh"
-        Me.btnRefresh.Size = New System.Drawing.Size(90, 32)
-        Me.btnRefresh.TabIndex = 10
-        Me.btnRefresh.Text = "Re&fresh"
         '
         'FrmSalesOrder
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1151, 409)
+        Me.ClientSize = New System.Drawing.Size(1183, 495)
         Me.Controls.Add(Me.btnRefresh)
         Me.Controls.Add(Me.btnExit)
         Me.Controls.Add(Me.btnCancel)
@@ -667,7 +667,7 @@ Partial Class FrmSalesOrder
         Me.Controls.Add(Me.txtS_LedgerName)
         Me.Controls.Add(Me.lblF_LedgerName)
         Me.Controls.Add(Me.gcData)
-        Me.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
+        Me.Margin = New System.Windows.Forms.Padding(2)
         Me.Name = "FrmSalesOrder"
         Me.Text = "Sales Order"
         CType(Me.GridView1, System.ComponentModel.ISupportInitialize).EndInit()
@@ -727,11 +727,11 @@ Partial Class FrmSalesOrder
     Friend WithEvents dtpF_To As DateTimePicker
     Friend WithEvents Label1 As Label
     Friend WithEvents Label2 As Label
+    Friend WithEvents btnRefresh As DevExpress.XtraEditors.SimpleButton
     Friend WithEvents btnExit As DevExpress.XtraEditors.SimpleButton
     Friend WithEvents btnCancel As DevExpress.XtraEditors.SimpleButton
     Friend WithEvents btnDelete As DevExpress.XtraEditors.SimpleButton
     Friend WithEvents btnSave As DevExpress.XtraEditors.SimpleButton
     Friend WithEvents btnEdit As DevExpress.XtraEditors.SimpleButton
     Friend WithEvents btnAdd As DevExpress.XtraEditors.SimpleButton
-    Friend WithEvents btnRefresh As DevExpress.XtraEditors.SimpleButton
 End Class

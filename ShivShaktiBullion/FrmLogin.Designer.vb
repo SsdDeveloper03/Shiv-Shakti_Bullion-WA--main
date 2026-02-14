@@ -62,10 +62,9 @@ Partial Class FrmLogin
         Me.cmbDept.Font = New System.Drawing.Font("Calibri", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmbDept.ForeColor = System.Drawing.Color.Black
         Me.cmbDept.FormattingEnabled = True
-        Me.cmbDept.Location = New System.Drawing.Point(153, 438)
-        Me.cmbDept.Margin = New System.Windows.Forms.Padding(4)
+        Me.cmbDept.Location = New System.Drawing.Point(115, 356)
         Me.cmbDept.Name = "cmbDept"
-        Me.cmbDept.Size = New System.Drawing.Size(233, 27)
+        Me.cmbDept.Size = New System.Drawing.Size(176, 23)
         Me.cmbDept.TabIndex = 2
         Me.cmbDept.Visible = False
         '
@@ -75,10 +74,9 @@ Partial Class FrmLogin
         Me.Label3.BackColor = System.Drawing.Color.Transparent
         Me.Label3.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.Color.Black
-        Me.Label3.Location = New System.Drawing.Point(35, 438)
-        Me.Label3.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Label3.Location = New System.Drawing.Point(26, 356)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(103, 23)
+        Me.Label3.Size = New System.Drawing.Size(83, 18)
         Me.Label3.TabIndex = 5
         Me.Label3.Text = "Department"
         Me.Label3.Visible = False
@@ -93,10 +91,9 @@ Partial Class FrmLogin
         Me.btnLogin.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.Office2003
         Me.btnLogin.ImageOptions.Image = CType(resources.GetObject("btnLogin.ImageOptions.Image"), System.Drawing.Image)
         Me.btnLogin.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleLeft
-        Me.btnLogin.Location = New System.Drawing.Point(442, 305)
-        Me.btnLogin.Margin = New System.Windows.Forms.Padding(4)
+        Me.btnLogin.Location = New System.Drawing.Point(303, 246)
         Me.btnLogin.Name = "btnLogin"
-        Me.btnLogin.Size = New System.Drawing.Size(109, 53)
+        Me.btnLogin.Size = New System.Drawing.Size(90, 43)
         Me.btnLogin.TabIndex = 3
         Me.btnLogin.Text = "&Login"
         '
@@ -110,18 +107,16 @@ Partial Class FrmLogin
         Me.btnCancel.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.Office2003
         Me.btnCancel.ImageOptions.Image = CType(resources.GetObject("btnCancel.ImageOptions.Image"), System.Drawing.Image)
         Me.btnCancel.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleLeft
-        Me.btnCancel.Location = New System.Drawing.Point(559, 304)
-        Me.btnCancel.Margin = New System.Windows.Forms.Padding(4)
+        Me.btnCancel.Location = New System.Drawing.Point(410, 245)
         Me.btnCancel.Name = "btnCancel"
-        Me.btnCancel.Size = New System.Drawing.Size(124, 53)
+        Me.btnCancel.Size = New System.Drawing.Size(90, 43)
         Me.btnCancel.TabIndex = 4
         Me.btnCancel.Text = "&Cancel"
         '
         'txtUserName
         '
         Me.txtUserName.EditValue = ""
-        Me.txtUserName.Location = New System.Drawing.Point(442, 212)
-        Me.txtUserName.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtUserName.Location = New System.Drawing.Point(327, 170)
         Me.txtUserName.Name = "txtUserName"
         Me.txtUserName.Properties.Appearance.Font = New System.Drawing.Font("Calibri", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtUserName.Properties.Appearance.ForeColor = System.Drawing.Color.Black
@@ -132,14 +127,13 @@ Partial Class FrmLogin
         Me.txtUserName.Properties.LookAndFeel.SkinName = "Seven Classic"
         Me.txtUserName.Properties.LookAndFeel.UseDefaultLookAndFeel = False
         Me.txtUserName.Properties.MaxLength = 15
-        Me.txtUserName.Size = New System.Drawing.Size(240, 38)
+        Me.txtUserName.Size = New System.Drawing.Size(172, 32)
         Me.txtUserName.TabIndex = 0
         '
         'txtPwd
         '
         Me.txtPwd.EditValue = ""
-        Me.txtPwd.Location = New System.Drawing.Point(442, 258)
-        Me.txtPwd.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtPwd.Location = New System.Drawing.Point(327, 208)
         Me.txtPwd.Name = "txtPwd"
         Me.txtPwd.Properties.Appearance.Font = New System.Drawing.Font("Calibri", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPwd.Properties.Appearance.ForeColor = System.Drawing.Color.Black
@@ -151,7 +145,7 @@ Partial Class FrmLogin
         Me.txtPwd.Properties.LookAndFeel.UseDefaultLookAndFeel = False
         Me.txtPwd.Properties.MaxLength = 15
         Me.txtPwd.Properties.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
-        Me.txtPwd.Size = New System.Drawing.Size(240, 38)
+        Me.txtPwd.Size = New System.Drawing.Size(172, 32)
         Me.txtPwd.TabIndex = 1
         '
         'SimpleButton1
@@ -159,13 +153,12 @@ Partial Class FrmLogin
         Me.SimpleButton1.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.UltraFlat
         Me.SimpleButton1.ImageOptions.Image = CType(resources.GetObject("SimpleButton1.ImageOptions.Image"), System.Drawing.Image)
         Me.SimpleButton1.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleCenter
-        Me.SimpleButton1.Location = New System.Drawing.Point(648, 213)
+        Me.SimpleButton1.Location = New System.Drawing.Point(303, 170)
         Me.SimpleButton1.LookAndFeel.SkinName = "Visual Studio 2013 Dark"
         Me.SimpleButton1.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.UltraFlat
         Me.SimpleButton1.LookAndFeel.UseDefaultLookAndFeel = False
-        Me.SimpleButton1.Margin = New System.Windows.Forms.Padding(4)
         Me.SimpleButton1.Name = "SimpleButton1"
-        Me.SimpleButton1.Size = New System.Drawing.Size(33, 37)
+        Me.SimpleButton1.Size = New System.Drawing.Size(25, 32)
         Me.SimpleButton1.TabIndex = 9
         Me.SimpleButton1.TabStop = False
         '
@@ -174,13 +167,12 @@ Partial Class FrmLogin
         Me.SimpleButton2.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.UltraFlat
         Me.SimpleButton2.ImageOptions.Image = CType(resources.GetObject("SimpleButton2.ImageOptions.Image"), System.Drawing.Image)
         Me.SimpleButton2.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleCenter
-        Me.SimpleButton2.Location = New System.Drawing.Point(648, 260)
+        Me.SimpleButton2.Location = New System.Drawing.Point(303, 208)
         Me.SimpleButton2.LookAndFeel.SkinName = "Visual Studio 2013 Dark"
         Me.SimpleButton2.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.UltraFlat
         Me.SimpleButton2.LookAndFeel.UseDefaultLookAndFeel = False
-        Me.SimpleButton2.Margin = New System.Windows.Forms.Padding(4)
         Me.SimpleButton2.Name = "SimpleButton2"
-        Me.SimpleButton2.Size = New System.Drawing.Size(33, 37)
+        Me.SimpleButton2.Size = New System.Drawing.Size(25, 32)
         Me.SimpleButton2.TabIndex = 10
         Me.SimpleButton2.TabStop = False
         '
@@ -189,10 +181,9 @@ Partial Class FrmLogin
         Me.btnClose.BackColor = System.Drawing.Color.Transparent
         Me.btnClose.FlatAppearance.BorderSize = 0
         Me.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnClose.Location = New System.Drawing.Point(1147, 5)
-        Me.btnClose.Margin = New System.Windows.Forms.Padding(4)
+        Me.btnClose.Location = New System.Drawing.Point(860, 4)
         Me.btnClose.Name = "btnClose"
-        Me.btnClose.Size = New System.Drawing.Size(40, 37)
+        Me.btnClose.Size = New System.Drawing.Size(30, 30)
         Me.btnClose.TabIndex = 12
         Me.btnClose.UseVisualStyleBackColor = False
         '
@@ -203,10 +194,9 @@ Partial Class FrmLogin
         Me.llWebsite.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.llWebsite.ForeColor = System.Drawing.SystemColors.Desktop
         Me.llWebsite.LinkColor = System.Drawing.Color.White
-        Me.llWebsite.Location = New System.Drawing.Point(836, 572)
-        Me.llWebsite.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.llWebsite.Location = New System.Drawing.Point(577, 465)
         Me.llWebsite.Name = "llWebsite"
-        Me.llWebsite.Size = New System.Drawing.Size(265, 23)
+        Me.llWebsite.Size = New System.Drawing.Size(208, 18)
         Me.llWebsite.TabIndex = 13
         Me.llWebsite.TabStop = True
         Me.llWebsite.Text = "https://www.sunrisesoftware.in"
@@ -217,33 +207,33 @@ Partial Class FrmLogin
         Me.ContextMenuStrip1.ImageScalingSize = New System.Drawing.Size(20, 20)
         Me.ContextMenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.UpdateSoftwareToolStripMenuItem, Me.UpdateDatabseToolStripMenuItem, Me.UpdateReportFileToolStripMenuItem, Me.Extend20252026ToolStripMenuItem, Me.Extend20242025ToolStripMenuItem, Me.QueryToolStripMenuItem, Me.SQLInstalltionToolStripMenuItem, Me.SyncToolStripMenuItem})
         Me.ContextMenuStrip1.Name = "ContextMenuStrip1"
-        Me.ContextMenuStrip1.Size = New System.Drawing.Size(272, 260)
+        Me.ContextMenuStrip1.Size = New System.Drawing.Size(224, 212)
         '
         'UpdateSoftwareToolStripMenuItem
         '
         Me.UpdateSoftwareToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold)
         Me.UpdateSoftwareToolStripMenuItem.Name = "UpdateSoftwareToolStripMenuItem"
-        Me.UpdateSoftwareToolStripMenuItem.Size = New System.Drawing.Size(271, 32)
+        Me.UpdateSoftwareToolStripMenuItem.Size = New System.Drawing.Size(223, 26)
         Me.UpdateSoftwareToolStripMenuItem.Text = "Update Software"
         '
         'UpdateDatabseToolStripMenuItem
         '
         Me.UpdateDatabseToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold)
         Me.UpdateDatabseToolStripMenuItem.Name = "UpdateDatabseToolStripMenuItem"
-        Me.UpdateDatabseToolStripMenuItem.Size = New System.Drawing.Size(271, 32)
+        Me.UpdateDatabseToolStripMenuItem.Size = New System.Drawing.Size(223, 26)
         Me.UpdateDatabseToolStripMenuItem.Text = "Update Databse"
         '
         'UpdateReportFileToolStripMenuItem
         '
         Me.UpdateReportFileToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold)
         Me.UpdateReportFileToolStripMenuItem.Name = "UpdateReportFileToolStripMenuItem"
-        Me.UpdateReportFileToolStripMenuItem.Size = New System.Drawing.Size(271, 32)
+        Me.UpdateReportFileToolStripMenuItem.Size = New System.Drawing.Size(223, 26)
         Me.UpdateReportFileToolStripMenuItem.Text = "Update Report File"
         '
         'Extend20252026ToolStripMenuItem
         '
         Me.Extend20252026ToolStripMenuItem.Name = "Extend20252026ToolStripMenuItem"
-        Me.Extend20252026ToolStripMenuItem.Size = New System.Drawing.Size(271, 32)
+        Me.Extend20252026ToolStripMenuItem.Size = New System.Drawing.Size(223, 26)
         Me.Extend20252026ToolStripMenuItem.Text = "Extend 2025 - 2026"
         Me.Extend20252026ToolStripMenuItem.Visible = False
         '
@@ -251,7 +241,7 @@ Partial Class FrmLogin
         '
         Me.Extend20242025ToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold)
         Me.Extend20242025ToolStripMenuItem.Name = "Extend20242025ToolStripMenuItem"
-        Me.Extend20242025ToolStripMenuItem.Size = New System.Drawing.Size(271, 32)
+        Me.Extend20242025ToolStripMenuItem.Size = New System.Drawing.Size(223, 26)
         Me.Extend20242025ToolStripMenuItem.Text = "Extend 2024 - 2025"
         Me.Extend20242025ToolStripMenuItem.Visible = False
         '
@@ -259,28 +249,28 @@ Partial Class FrmLogin
         '
         Me.QueryToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.UpdateConpathToolStripMenuItem, Me.RestoreDatabaseToolStripMenuItem})
         Me.QueryToolStripMenuItem.Name = "QueryToolStripMenuItem"
-        Me.QueryToolStripMenuItem.Size = New System.Drawing.Size(271, 32)
+        Me.QueryToolStripMenuItem.Size = New System.Drawing.Size(223, 26)
         Me.QueryToolStripMenuItem.Text = "Query"
         '
         'UpdateConpathToolStripMenuItem
         '
         Me.UpdateConpathToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.UpdateConpathToolStripMenuItem.Name = "UpdateConpathToolStripMenuItem"
-        Me.UpdateConpathToolStripMenuItem.Size = New System.Drawing.Size(235, 32)
+        Me.UpdateConpathToolStripMenuItem.Size = New System.Drawing.Size(193, 26)
         Me.UpdateConpathToolStripMenuItem.Text = "Update Conpath"
         '
         'RestoreDatabaseToolStripMenuItem
         '
         Me.RestoreDatabaseToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.RestoreDatabaseToolStripMenuItem.Name = "RestoreDatabaseToolStripMenuItem"
-        Me.RestoreDatabaseToolStripMenuItem.Size = New System.Drawing.Size(235, 32)
+        Me.RestoreDatabaseToolStripMenuItem.Size = New System.Drawing.Size(193, 26)
         Me.RestoreDatabaseToolStripMenuItem.Text = "SQL Installtion"
         Me.RestoreDatabaseToolStripMenuItem.Visible = False
         '
         'SQLInstalltionToolStripMenuItem
         '
         Me.SQLInstalltionToolStripMenuItem.Name = "SQLInstalltionToolStripMenuItem"
-        Me.SQLInstalltionToolStripMenuItem.Size = New System.Drawing.Size(271, 32)
+        Me.SQLInstalltionToolStripMenuItem.Size = New System.Drawing.Size(223, 26)
         Me.SQLInstalltionToolStripMenuItem.Text = "SQL Installtion"
         Me.SQLInstalltionToolStripMenuItem.Visible = False
         '
@@ -288,14 +278,13 @@ Partial Class FrmLogin
         '
         Me.SyncToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold)
         Me.SyncToolStripMenuItem.Name = "SyncToolStripMenuItem"
-        Me.SyncToolStripMenuItem.Size = New System.Drawing.Size(271, 32)
+        Me.SyncToolStripMenuItem.Size = New System.Drawing.Size(223, 26)
         Me.SyncToolStripMenuItem.Text = "Sync"
         '
         'txtOTP
         '
         Me.txtOTP.EditValue = ""
-        Me.txtOTP.Location = New System.Drawing.Point(559, 367)
-        Me.txtOTP.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtOTP.Location = New System.Drawing.Point(390, 296)
         Me.txtOTP.Name = "txtOTP"
         Me.txtOTP.Properties.Appearance.Font = New System.Drawing.Font("Calibri", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtOTP.Properties.Appearance.ForeColor = System.Drawing.Color.Black
@@ -306,7 +295,7 @@ Partial Class FrmLogin
         Me.txtOTP.Properties.LookAndFeel.SkinName = "Seven Classic"
         Me.txtOTP.Properties.LookAndFeel.UseDefaultLookAndFeel = False
         Me.txtOTP.Properties.MaxLength = 4
-        Me.txtOTP.Size = New System.Drawing.Size(99, 38)
+        Me.txtOTP.Size = New System.Drawing.Size(74, 32)
         Me.txtOTP.TabIndex = 2
         Me.txtOTP.Visible = False
         '
@@ -316,10 +305,9 @@ Partial Class FrmLogin
         Me.lblOTP.BackColor = System.Drawing.Color.White
         Me.lblOTP.Font = New System.Drawing.Font("Calibri", 14.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblOTP.ForeColor = System.Drawing.Color.Maroon
-        Me.lblOTP.Location = New System.Drawing.Point(436, 372)
-        Me.lblOTP.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.lblOTP.Location = New System.Drawing.Point(298, 300)
         Me.lblOTP.Name = "lblOTP"
-        Me.lblOTP.Size = New System.Drawing.Size(52, 29)
+        Me.lblOTP.Size = New System.Drawing.Size(41, 23)
         Me.lblOTP.TabIndex = 22
         Me.lblOTP.Text = "OTP"
         Me.lblOTP.Visible = False
@@ -328,21 +316,20 @@ Partial Class FrmLogin
         '
         Me.PictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.PictureBox1.Image = CType(resources.GetObject("PictureBox1.Image"), System.Drawing.Image)
-        Me.PictureBox1.Location = New System.Drawing.Point(16, 529)
-        Me.PictureBox1.Margin = New System.Windows.Forms.Padding(4)
+        Me.PictureBox1.Location = New System.Drawing.Point(12, 430)
         Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(67, 62)
+        Me.PictureBox1.Size = New System.Drawing.Size(50, 50)
         Me.PictureBox1.TabIndex = 33
         Me.PictureBox1.TabStop = False
         '
         'FrmLogin
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.SystemColors.ControlText
-        Me.BackgroundImage = Global.ShivShaktiBullion.My.Resources.Resources._20251222_112813_00002
+        Me.BackgroundImage = CType(resources.GetObject("$this.BackgroundImage"), System.Drawing.Image)
         Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
-        Me.ClientSize = New System.Drawing.Size(1129, 606)
+        Me.ClientSize = New System.Drawing.Size(797, 492)
         Me.ContextMenuStrip = Me.ContextMenuStrip1
         Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.lblOTP)
@@ -359,7 +346,7 @@ Partial Class FrmLogin
         Me.Controls.Add(Me.cmbDept)
         Me.DoubleBuffered = True
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
-        Me.Margin = New System.Windows.Forms.Padding(4)
+        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.MaximizeBox = False
         Me.Name = "FrmLogin"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen

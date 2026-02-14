@@ -115,7 +115,7 @@ Module ModGeneral
     Public M_GeneralPurchaseOpenedFrom, M_CreditNoteOpenedFrom, M_callingForm_UISettingHelp As String
     Public M_PurchaseReturnId, M_SalesReturnId As Integer
 
-    Public M_MeasurementSheetPrint, M_SalesBillPrintCopies, M_InvPrintCopy, M_InvRptFile, M_PurchaseForBranch, M_OnSavePrint, M_TailoringInvoicePrintCopies, M_DirectInvoicePrintCopy, M_OnSavePrint_TailoringInv, M_OnSavePrint_RentalInv, M_OnSavePrint_SalesBill, M_ShowHistoryTailoringInvoice, M_InvNumbering, M_NotesStyle, M_TrialDateRqrd, M_WorkDaysTabStop, M_PrintPcWiseMSlip, M_AllowZeroRate, M_UserWiseInvoicePrefix, M_CloseDay, M_DobInQuickLedgerCreation, M_JobWorkReport, M_TailoringInvRptFile, M_RentalInvRptFile, M_RentalInvRptFile_GST, M_RentalInvGSTApp, M_RetailWantItemWiseBranding, M_DynamicRepLayout, M_WorkerWorkEntryRptFile, M_ShowRatesInStockStatement, M_IgnoreSalesQtyInStockStatement, M_IgnoreMaterialIssueQtyInStockStatement, M_WorkManagementModule, M_SalesBillRptFile, M_DirectInvRptFile, M_MeasurementRptFile, M_CustMaster_MeasurementRptFile, M_MeasurementSlipType, M_SMSSenderNo, M_SMSSenderPwd, M_SMSSenderId, M_SMSEnabled, M_WhatsAppEnabled, M_SMSOnSaveTI, M_AllwDupLcode, M_AllwDupSIcode, M_AllwDupTIcode, M_SMSOWrkrWrk, M_PreviewSMS, M_PreviewWhatsApp, M_ShowCustNameInMeasurementSheet, M_ShowCustMobNoInMeasurementSheet, M_BgImg, M_BackgroundImageLayout, M_DashboardOnStartUp, M_BarcodeLabelFileName, M_BarcodeSheetFileName, M_PurchaseBarcodeSheetFileName, M_BarcodeLabelSheet, M_WorkAllocationSlipReportFileName, M_WebAPIEnabled, M_WorkRtnAutoPostEntry, M_WorkRtnAutoPostStatus, M_DefaultWorkDays, M_MinimumWorkDays, M_DefaultTrialDays, M_CustNameCharCasing, M_TItemNameCharCasing, M_SalesItemCharCasing, M_DefaultInvoiceView, M_SalesItemSelectionMode, M_CustomModeValue, M_CustomTextInInvoice, M_PritableInvoiceItems, M_TailoringInvoiceOnStartUp, M_HelpLedgerList, M_InvoicePrintAfterChangeAmt, M_BarcodeSetting, M_TopRows, M_FieldSetting, M_SalesModule, M_PurchaseModule, M_TailoringOrderModule, M_BarcodeCreation, M_ShowLedgerBalanceInInvoice, M_CashCreditLedgerId, M_SalesTypeCash, M_SalesTypeCredit, M_SalesTypeCard, M_SalesTypeWallet, M_OnSavePrint_BarcodeLabel, M_TailoringLedger, M_SalesPersonCompulsoryInTailoringInv, M_CustomerWeightCompulsoryInTailoringInv, M_CustAddMsgForDueBill, M_SpecifyProfitPerForMRPInPurchase, M_DefaultProfitPerForMRPInPurchase, M_ConsiderGSTForProfitPer, M_OfferRateApplicableTI, M_OfferRateApplicableSI, M_WorkerWiseItemRates, M_LedgerIdOpeningStock, M_PurchaseIdOpeningStock, M_PostEntryInPurchaseDetailForOpeningStock, M_PrnCmd, M_TailoringInvoiceSeries, M_ShowTrialQtyInTailoringOrder, M_ShowProductionNoInTailoringOrder, M_WorkerWorkDirectEntry, M_ItemNameWithRemark, M_TailoringBarcodeFileName, M_TailoringOrderRptFile, M_TailoringInvRptFile_GST, M_OnSaveTailoringBarcodePrint, M_MeasurementByCompulsoryInTailoringInv, M_WorkerPaymentSlipRptFile, M_DayEmpPmtEntry, M_DaySalesCommissionPmtEntry, M_ShowWorkerOnTailoringItemDelivery, M_ShowWorkIssueCompanyWise, M_OnSavePrint_TailoringMeas, M_DupMobGenMessage, M_OutstandingPayRptFile, M_DefaultReciptType, M_DeliveryItemRptFile, M_ShowDeliItemReport As String
+    Public M_MeasurementSheetPrint, M_SalesBillPrintCopies, M_InvPrintCopy, M_BgImgLayout, M_InvRptFile, M_PurchaseForBranch, M_OnSavePrint, M_TailoringInvoicePrintCopies, M_DirectInvoicePrintCopy, M_OnSavePrint_TailoringInv, M_OnSavePrint_RentalInv, M_OnSavePrint_SalesBill, M_ShowHistoryTailoringInvoice, M_InvNumbering, M_NotesStyle, M_TrialDateRqrd, M_WorkDaysTabStop, M_PrintPcWiseMSlip, M_AllowZeroRate, M_UserWiseInvoicePrefix, M_CloseDay, M_DobInQuickLedgerCreation, M_JobWorkReport, M_TailoringInvRptFile, M_RentalInvRptFile, M_RentalInvRptFile_GST, M_RentalInvGSTApp, M_RetailWantItemWiseBranding, M_DynamicRepLayout, M_WorkerWorkEntryRptFile, M_ShowRatesInStockStatement, M_IgnoreSalesQtyInStockStatement, M_IgnoreMaterialIssueQtyInStockStatement, M_WorkManagementModule, M_SalesBillRptFile, M_DirectInvRptFile, M_MeasurementRptFile, M_CustMaster_MeasurementRptFile, M_MeasurementSlipType, M_SMSSenderNo, M_SMSSenderPwd, M_SMSSenderId, M_SMSEnabled, M_WhatsAppEnabled, M_SMSOnSaveTI, M_AllwDupLcode, M_AllwDupSIcode, M_AllwDupTIcode, M_SMSOWrkrWrk, M_PreviewSMS, M_PreviewWhatsApp, M_ShowCustNameInMeasurementSheet, M_ShowCustMobNoInMeasurementSheet, M_BgImg, M_BackgroundImageLayout, M_DashboardOnStartUp, M_BarcodeLabelFileName, M_BarcodeSheetFileName, M_PurchaseBarcodeSheetFileName, M_BarcodeLabelSheet, M_WorkAllocationSlipReportFileName, M_WebAPIEnabled, M_WorkRtnAutoPostEntry, M_WorkRtnAutoPostStatus, M_DefaultWorkDays, M_MinimumWorkDays, M_DefaultTrialDays, M_CustNameCharCasing, M_TItemNameCharCasing, M_SalesItemCharCasing, M_DefaultInvoiceView, M_SalesItemSelectionMode, M_CustomModeValue, M_CustomTextInInvoice, M_PritableInvoiceItems, M_TailoringInvoiceOnStartUp, M_HelpLedgerList, M_InvoicePrintAfterChangeAmt, M_BarcodeSetting, M_TopRows, M_FieldSetting, M_SalesModule, M_PurchaseModule, M_TailoringOrderModule, M_BarcodeCreation, M_ShowLedgerBalanceInInvoice, M_CashCreditLedgerId, M_SalesTypeCash, M_SalesTypeCredit, M_SalesTypeCard, M_SalesTypeWallet, M_OnSavePrint_BarcodeLabel, M_TailoringLedger, M_SalesPersonCompulsoryInTailoringInv, M_CustomerWeightCompulsoryInTailoringInv, M_CustAddMsgForDueBill, M_SpecifyProfitPerForMRPInPurchase, M_DefaultProfitPerForMRPInPurchase, M_ConsiderGSTForProfitPer, M_OfferRateApplicableTI, M_OfferRateApplicableSI, M_WorkerWiseItemRates, M_LedgerIdOpeningStock, M_PurchaseIdOpeningStock, M_PostEntryInPurchaseDetailForOpeningStock, M_PrnCmd, M_TailoringInvoiceSeries, M_ShowTrialQtyInTailoringOrder, M_ShowProductionNoInTailoringOrder, M_WorkerWorkDirectEntry, M_ItemNameWithRemark, M_TailoringBarcodeFileName, M_TailoringOrderRptFile, M_TailoringInvRptFile_GST, M_OnSaveTailoringBarcodePrint, M_MeasurementByCompulsoryInTailoringInv, M_WorkerPaymentSlipRptFile, M_DayEmpPmtEntry, M_DaySalesCommissionPmtEntry, M_ShowWorkerOnTailoringItemDelivery, M_ShowWorkIssueCompanyWise, M_OnSavePrint_TailoringMeas, M_DupMobGenMessage, M_OutstandingPayRptFile, M_DefaultReciptType, M_DeliveryItemRptFile, M_ShowDeliItemReport As String
     Public M_SMSAPI, M_GetSMSBalAPI As String
 
     Public M_InputCGST, M_InputSGST, M_InputIGST, M_OutputCGST, M_OutputSGST, M_OutputIGST, M_PurchaseDefaultTaxation, M_SalesDefaultTaxation, M_PurchaseDefaultBillType, M_SalesDefaultBillType, M_TaxCalculation As String
@@ -191,7 +191,7 @@ Module ModGeneral
     Public TI_CIdList_Customer, TI_CIdList_TailoringItems, TI_CIdList_SalesItems, WI_CIdList_WorkerList, WI_CIdList_ProcessList, WI_CIdList_View_WorkInProcess, WI_CIdList_View_WorkCompleted, ST_CIdList, SR_CIdList, StockStatement_CIdList, Purchase_CIdList_Vendor, Purchase_CIdList_ItemList As String
     Public tmpdrCr As String = ""
     Public closingBal As Double = 0
-
+    Public M_BranchIdList As String
     Public M_SelectedCompanies As String = ""
     Public M_CommonCIdList As String = ""
     Public M_DateChange As String = ""
@@ -553,21 +553,21 @@ Module ModGeneral
     End Function
 
     Public Function checkRightsToAdd(ByVal _FormViewName As String) As Boolean
-        'For i As Integer = 0 To M_dsUserRights.Tables(0).Rows.Count - 1
-        '    If M_dsUserRights.Tables(0).Rows(i)("NewRecord") = True And M_dsUserRights.Tables(0).Rows(i)("FormViewName") = _FormViewName Then
-        '        Return True
-        '        Exit For
-        '    End If
-        'Next
-        'Return False
+        For i As Integer = 0 To M_dsUserRights.Tables(0).Rows.Count - 1
+            If M_dsUserRights.Tables(0).Rows(i)("NewRecord") = True And M_dsUserRights.Tables(0).Rows(i)("FormViewName") = _FormViewName Then
+                Return True
+                Exit For
+            End If
+        Next
+        Return False
 
         '=============
 
-        'Dim dv As New DataView(dsUserRights.Tables(0))
-        'dv.RowFilter = " NewRecord = 'True' And FormViewName = '" & _FormViewName & "' And UserId = '" & loggedUserId & "'  "
+        Dim dv As New DataView(dsUserRights.Tables(0))
+        dv.RowFilter = " NewRecord = 'True' And FormViewName = '" & _FormViewName & "' And UserId = '" & loggedUserId & "'  "
 
         Dim tmpDT As New DataTable
-        'tmpDT = dv.ToTable
+        tmpDT = dv.ToTable
 
         If tmpDT.Rows.Count = 0 Then
             Return False
@@ -577,21 +577,21 @@ Module ModGeneral
     End Function
 
     Public Function checkRightsToEdit(ByVal _FormViewName As String) As Boolean
-        'For i As Integer = 0 To M_dsUserRights.Tables(0).Rows.Count - 1
-        '    If M_dsUserRights.Tables(0).Rows(i)("ModifyRecord") = True And M_dsUserRights.Tables(0).Rows(i)("FormViewName") = _FormViewName Then
-        '        Return True
-        '        Exit For
-        '    End If
-        'Next
-        'Return False
+        For i As Integer = 0 To M_dsUserRights.Tables(0).Rows.Count - 1
+            If M_dsUserRights.Tables(0).Rows(i)("ModifyRecord") = True And M_dsUserRights.Tables(0).Rows(i)("FormViewName") = _FormViewName Then
+                Return True
+                Exit For
+            End If
+        Next
+        Return False
 
         '=============
 
-        'Dim dv As New DataView(dsUserRights.Tables(0))
-        'dv.RowFilter = " ModifyRecord = 'True' And FormViewName = '" & _FormViewName & "' And UserId = '" & loggedUserId & "' "
+        Dim dv As New DataView(dsUserRights.Tables(0))
+        dv.RowFilter = " ModifyRecord = 'True' And FormViewName = '" & _FormViewName & "' And UserId = '" & loggedUserId & "' "
 
         Dim tmpDT As New DataTable
-        'tmpDT = dv.ToTable
+        tmpDT = dv.ToTable
 
         If tmpDT.Rows.Count = 0 Then
             Return False
@@ -601,21 +601,21 @@ Module ModGeneral
     End Function
 
     Public Function checkRightsToDelete(ByVal _FormViewName As String) As Boolean
-        'For i As Integer = 0 To M_dsUserRights.Tables(0).Rows.Count - 1
-        '    If M_dsUserRights.Tables(0).Rows(i)("DeleteRecord") = True And M_dsUserRights.Tables(0).Rows(i)("FormViewName") = _FormViewName Then
-        '        Return True
-        '        Exit For
-        '    End If
-        'Next
-        'Return False
+        For i As Integer = 0 To M_dsUserRights.Tables(0).Rows.Count - 1
+            If M_dsUserRights.Tables(0).Rows(i)("DeleteRecord") = True And M_dsUserRights.Tables(0).Rows(i)("FormViewName") = _FormViewName Then
+                Return True
+                Exit For
+            End If
+        Next
+        Return False
 
         '=============
 
-        'Dim dv As New DataView(dsUserRights.Tables(0))
-        'dv.RowFilter = " DeleteRecord = 'True' And FormViewName = '" & _FormViewName & "' And UserId = '" & loggedUserId & "' "
+        Dim dv As New DataView(dsUserRights.Tables(0))
+        dv.RowFilter = " DeleteRecord = 'True' And FormViewName = '" & _FormViewName & "' And UserId = '" & loggedUserId & "' "
 
         Dim tmpDT As New DataTable
-        'tmpDT = dv.ToTable
+        tmpDT = dv.ToTable
 
         If tmpDT.Rows.Count = 0 Then
             Return False
@@ -727,11 +727,11 @@ Module ModGeneral
 
 #Region "Methods"
 
-    'Public Sub M_loadUserRights()
-    '    M_dsUserRights.Clear()
-    '    sql_query = "Select * From View_UserRightsMaster Where UserName = '" & loggedUser & "'"
-    '    obj.LoadData(sql_query, M_dsUserRights)
-    'End Sub
+    Public Sub M_loadUserRights()
+        M_dsUserRights.Clear()
+        sql_query = "Select * From View_UserRightsMaster Where UserName = '" & loggedUser & "'"
+        obj.LoadData(sql_query, M_dsUserRights)
+    End Sub
 
     Public Sub M_loadUserRights_New()
         M_dsUserRights.Clear()
@@ -4402,6 +4402,18 @@ Module ModGeneral
         Return tmpprintTime
     End Function
 
+
+    Public Sub dx_ExportToExcel(ByVal gv As GridView)
+        Dim sfd As New SaveFileDialog
+
+        If sfd.ShowDialog() = DialogResult.OK Then
+            gv.ExportToXlsx(sfd.FileName & ".xlsx")
+        End If
+    End Sub
+
+    Public Sub dx_RenameColumn(ByVal gv As GridView)
+        gv.FocusedColumn.Caption = InputBox("Column Header Text", "Field Name", gv.FocusedColumn.FieldName)
+    End Sub
     ''======= Background Worker
     'Public tmpTimer As Timer
     'Public Sub BackServices()

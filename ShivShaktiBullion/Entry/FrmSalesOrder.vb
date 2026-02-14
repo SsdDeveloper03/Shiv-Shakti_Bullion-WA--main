@@ -3,19 +3,21 @@ Imports DevExpress.XtraGrid.Columns
 Imports ShivShaktiBullion.Bullion.DB
 
 Public Class FrmSalesOrder
+
 #Region "Comments"
     'Name:ShivShaktiBullion
     'Created By:manav
     'Form:FrmLedgerMaster
     'Date:29/12/2025
 #End Region
+
 #Region "Declare"
     Dim obj As New DBManager
     Dim ds As New DataSet
     Dim sql_query As String
     Dim edit_ins As Integer = -1
-    Dim flg As Boolean
-    Public WithEvents btnMap As DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit
+    Dim flg, Point As Boolean
+    'Public WithEvents btnMap As DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit
 #End Region
 
 #Region "Function"
@@ -52,11 +54,11 @@ Public Class FrmSalesOrder
             Return False
         End If
 
-        If txtSONumber.Text.Trim() = "" Then
-            MsgBox("Sales Number is required.", MsgBoxStyle.Information)
-            txtSONumber.Focus()
-            Return False
-        End If
+        'If txtSONumber.Text.Trim() = "" Then
+        '    MsgBox("Sales Number is required.", MsgBoxStyle.Information)
+        '    txtSONumber.Focus()
+        '    Return False
+        'End If
 
         Dim currentSOId As Integer = Val(lblSOId.Text)
 
@@ -66,11 +68,11 @@ Public Class FrmSalesOrder
             Return False
         End If
 
-        If IsSONumberExists(txtSONumber.Text.Trim(), currentSOId) Then
-            MsgBox("Sales Order Number already exists.", MsgBoxStyle.Information)
-            txtSONumber.Focus()
-            Return False
-        End If
+        'If IsSONumberExists(txtSONumber.Text.Trim(), currentSOId) Then
+        '    MsgBox("Sales Order Number already exists.", MsgBoxStyle.Information)
+        '    txtSONumber.Focus()
+        '    Return False
+        'End If
 
         If lkpCustomerName.EditValue Is Nothing Then
             MsgBox("Please select a Customer.", MsgBoxStyle.Information)
@@ -112,8 +114,10 @@ Public Class FrmSalesOrder
     End Function
 
     Private Sub CalculateTotal()
-        txtTotalRate.Text = Format(Val(txtSOQty.Text) * Val(txtSORate.Text), "0.00")
+        txtTotalRate.Text = (Val(txtSOQty.Text) * Val(txtSORate.Text)).ToString("N3")
+
     End Sub
+
 #End Region
 
 #Region "Method"
@@ -121,11 +125,7 @@ Public Class FrmSalesOrder
         ds.Clear()
 
         sql_query = "
-SELECT *
-FROM View_SOMaster
-WHERE SODate BETWEEN '" & Format(M_YrStart, "yyyy-MM-dd") & "'
-                  AND '" & Format(M_YrEnd, "yyyy-MM-dd") & "'
-ORDER BY SOId DESC"
+SELECT * FROM View_SOMaster WHERE cast(SODate As Date) BETWEEN '" & Format(dtpF_From.Value.Date, "yyyy-MM-dd") & "' AND '" & Format(dtpF_To.Value.Date, "yyyy-MM-dd") & "' ORDER BY SOId DESC"
         'sql_query = "SELECT * FROM tbl_SalesOrder WHERE SODate BETWEEN '" &
         '    Format(dtpF_From.Value.Date, "yyyy-MM-dd") &
         '    "' AND '" &
@@ -137,6 +137,7 @@ ORDER BY SOId DESC"
         gcData.DataSource = ds.Tables(0)
 
         gvData.OptionsView.ColumnAutoWidth = False
+        gvData.BestFitMaxRowCount = -1
         gvData.BestFitColumns()
 
         gvData.Columns("SOId").Visible = False
@@ -164,14 +165,33 @@ ORDER BY SOId DESC"
         gvData.Columns("SORate").Caption = "Rate"
         gvData.Columns("SOTotal").Caption = "Total"
 
+
+        gvData.Columns("SOTotal").DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+        gvData.Columns("SOTotal").DisplayFormat.FormatString = "N3"
+        gvData.Columns("SOTotal").SummaryItem.SummaryType = DevExpress.Data.SummaryItemType.Sum
+        gvData.Columns("SOTotal").SummaryItem.DisplayFormat = "{0:N3}"
+
+        gvData.Columns("SOQty").DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+        gvData.Columns("SOQty").DisplayFormat.FormatString = "N3"
+        gvData.Columns("SOQty").SummaryItem.SummaryType = DevExpress.Data.SummaryItemType.Sum
+        gvData.Columns("SOQty").SummaryItem.DisplayFormat = "{0:N3}"
+
+        gvData.Columns("SORate").DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+        gvData.Columns("SORate").DisplayFormat.FormatString = "N3"
+
+        gvData.Columns("SOPendingQty").DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+        gvData.Columns("SOPendingQty").DisplayFormat.FormatString = "N3"
+        gvData.Columns("SOPendingQty").SummaryItem.SummaryType = DevExpress.Data.SummaryItemType.Sum
+        gvData.Columns("SOPendingQty").SummaryItem.DisplayFormat = "{0:N3}"
+
         gvData.Columns("SONo").SummaryItem.SummaryType = DevExpress.Data.SummaryItemType.Count
-        gvData.Columns("SONo").SummaryItem.DisplayFormat = "Records: {0}"
+        gvData.Columns("SONo").SummaryItem.DisplayFormat = "{0}"
 
         gvData.Columns("SOId").SortOrder = DevExpress.Data.ColumnSortOrder.Descending
         RestoreLayout(gvData, "frmSalesOrder")
     End Sub
 
-    Private Sub ComboFillCustomer(ByVal lkpCustomerName As DevExpress.XtraEditors.LookUpEdit, ByVal sql As String)
+    Public Sub ComboFillCustomer(ByVal sql As String)
         Dim dsCustomer As New DataSet
         obj.LoadData(sql, dsCustomer)
 
@@ -300,6 +320,7 @@ ORDER BY SOId DESC"
         txtSOQty.Clear()
         txtSORate.Clear()
         txtTotalRate.Clear()
+        dtpSODate.Value = Today()
 
         txtRemark.Clear()
         dtpSODate.Checked = False
@@ -315,7 +336,8 @@ ORDER BY SOId DESC"
             obj.AddCmdParameter("@SODate", Dtype.DateTime, GetSODateValue(), ParaDirection.Input, True)
             obj.AddCmdParameter("@LedgerId", Dtype.int, Val(lkpCustomerName.EditValue), ParaDirection.Input, True)
             obj.AddCmdParameter("@TItemId", Dtype.int, Val(lkpItemName.EditValue), ParaDirection.Input, True)
-            obj.AddCmdParameter("@SOQty", Dtype.float, txtSOQty.Text.Trim(), ParaDirection.Input, True)
+            obj.AddCmdParameter("@SOQty", Dtype.float, Val(txtSOQty.Text), ParaDirection.Input, True)
+            obj.AddCmdParameter("@SOPendingQty", Dtype.float, Val(txtSOQty.Text), ParaDirection.Input, True)
             obj.AddCmdParameter("@SORate", Dtype.float, txtSORate.Text.Trim(), ParaDirection.Input, True)
             obj.AddCmdParameter("@SOTotal", Dtype.float, txtTotalRate.Text.Trim(), ParaDirection.Input, True)
             obj.AddCmdParameter("@Remark", Dtype.nvarchar, txtRemark.Text.Trim(), ParaDirection.Input, True)
@@ -348,6 +370,7 @@ ORDER BY SOId DESC"
             obj.AddCmdParameter("@LedgerId", Dtype.int, Val(lkpCustomerName.EditValue), ParaDirection.Input, True)
             obj.AddCmdParameter("@TItemId", Dtype.int, Val(lkpItemName.EditValue), ParaDirection.Input, True)
             obj.AddCmdParameter("@SOQty", Dtype.float, txtSOQty.Text.Trim(), ParaDirection.Input, True)
+            obj.AddCmdParameter("@SOPendingQty", Dtype.float, Val(txtSOQty.Text), ParaDirection.Input, True)
             obj.AddCmdParameter("@SORate", Dtype.float, txtSORate.Text.Trim(), ParaDirection.Input, True)
             obj.AddCmdParameter("@SOTotal", Dtype.float, txtTotalRate.Text.Trim(), ParaDirection.Input, True)
             obj.AddCmdParameter("@Remark", Dtype.nvarchar, txtRemark.Text.Trim(), ParaDirection.Input, True)
@@ -364,9 +387,26 @@ ORDER BY SOId DESC"
         End Try
     End Sub
 
+    Private Function IsChallanCreatedForSO(soId As Integer) As Boolean
+        Dim dsChk As New DataSet
+        Dim q As String
+
+
+        q = "SELECT TOP 1 1 AS ExistsFlag FROM View_DeliveryChallanDetail WHERE SOId = " & soId
+
+        obj.LoadData(q, dsChk)
+
+        Return (dsChk.Tables.Count > 0 AndAlso dsChk.Tables(0).Rows.Count > 0)
+    End Function
+
     Private Sub DeleteData()
         If lblSOId.Text.Trim() = "" Then
             MsgBox("Please select a record to delete.", MsgBoxStyle.Exclamation)
+            Exit Sub
+        End If
+        Dim soId As Integer = Val(lblSOId.Text)
+        If IsChallanCreatedForSO(SOID) Then
+            MsgBox("Sales Delivery chllan is already exist .", MsgBoxStyle.Information)
             Exit Sub
         End If
 
@@ -387,10 +427,71 @@ ORDER BY SOId DESC"
         End Try
         RefreshClickTime()
     End Sub
+
+    Protected Overrides Function ProcessCmdKey(ByRef msg As Message, ByVal keyData As Keys) As Boolean
+
+        Dim mainKey As Keys = keyData And Keys.KeyCode
+        Dim modifier As Keys = keyData And Keys.Modifiers
+
+        Select Case mainKey
+            Case Keys.F2
+                btnAdd.PerformClick()
+
+            Case Keys.F4
+                btnSave.PerformClick()
+
+            Case Keys.F5
+                btnRefresh.PerformClick()
+
+            Case Keys.F6
+                btnEdit.PerformClick()
+
+            Case Keys.F7
+                btnDelete.PerformClick()
+
+            Case Keys.F8
+                btnCancel.PerformClick()
+
+            Case Keys.F9
+                btnExit.PerformClick()
+
+        End Select
+
+        Select Case modifier
+
+            Case Keys.Alt
+
+                Select Case mainKey
+
+                    Case Keys.A
+                       ' txtAttendanceCardNo.Focus()
+
+                    Case Keys.E
+                        'txtEmpCode.Focus()
+
+                    Case Keys.M
+                        'dtpMonYear.Focus()
+
+                    Case Keys.N
+                        'txtEmpName.Focus()
+
+                    Case Keys.F
+                        'dtpPunchFrom.Focus()
+
+                    Case Keys.R
+                        'dtpFromDate.Focus()
+
+                    Case Keys.D
+                        'cmbDataSource.Focus()
+                End Select
+                Return True
+        End Select
+
+        Return MyBase.ProcessCmdKey(msg, keyData)
+    End Function
 #End Region
 
 #Region "Event"
-
 
     Private Sub AddClickTime()
         gbSales.Enabled = True
@@ -469,7 +570,7 @@ ORDER BY SOId DESC"
         gridfill()
     End Sub
 
-    Private Sub txtSONo_KeyPress(ByVal sender As System.Object, ByVal e As System.Windows.Forms.KeyPressEventArgs) Handles txtSONo.KeyPress, dtpSODate.KeyPress, txtSONumber.KeyPress, txtSOQty.KeyPress, txtSORate.KeyPress, lkpItemName.KeyPress, txtRemark.KeyPress, lkpCustomerName.KeyPress
+    Private Sub txtSONo_KeyPress(ByVal sender As System.Object, ByVal e As System.Windows.Forms.KeyPressEventArgs) Handles txtSONo.KeyPress, dtpSODate.KeyPress, txtSONumber.KeyPress, lkpItemName.KeyPress, txtRemark.KeyPress, lkpCustomerName.KeyPress
         If e.KeyChar = Chr(13) Then
             SendKeys.Send("{Tab}")
         End If
@@ -477,13 +578,15 @@ ORDER BY SOId DESC"
 
     Private Sub LoadTime()
         ComboFillItem(lkpItemName, "SELECT TItemId, TItemName FROM tbl_TItemMaster ORDER BY TItemName")
-        ComboFillCustomer(lkpCustomerName, "SELECT LedgerId, LedgerName, Address1, Address2, City, PhoneNo FROM tbl_LedgerMaster WHERE G_Id = 11 ORDER BY LedgerName")
+        ComboFillCustomer("SELECT LedgerId, LedgerName, Address1, Address2, City, PhoneNo FROM tbl_LedgerMaster WHERE G_Id = 11 ORDER BY LedgerName")
+        lkpCustomerName.Properties.Columns("LedgerName").Width = 350
         gridfill()
-        AddButtonColumn()
+        'AddButtonColumn()
 
         btnAdd.Enabled = True
         btnEdit.Enabled = False
         btnSave.Enabled = False
+
         btnDelete.Enabled = False
         btnCancel.Enabled = True
         btnExit.Enabled = True
@@ -492,60 +595,62 @@ ORDER BY SOId DESC"
     End Sub
 
     Private Sub FrmSalesOrder_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        dtpF_From.Value = M_YrStart
+        dtpF_To.Value = M_YrEnd
+
         ApplyLanguage()
         LoadTime()
         LoadSaleQtyDetail()
-        dtpF_From.Value = M_YrStart
-        dtpF_To.Value = M_YrEnd
+
     End Sub
 
-    Private Sub AddButtonColumn()
-        btnMap = New DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit()
-        btnMap.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor
-        btnMap.Buttons.Clear()
+    'Private Sub AddButtonColumn()
+    '    btnMap = New DevExpress.XtraEditors.Repository.RepositoryItemButtonEdit()
+    '    btnMap.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.HideTextEditor
+    '    btnMap.Buttons.Clear()
 
-        Dim btn As New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph)
+    '    Dim btn As New DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Glyph)
 
-        btn.Caption = "Map"
-        btnMap.Buttons.Add(btn)
+    '    btn.Caption = "Map"
+    '    btnMap.Buttons.Add(btn)
 
-        gcData.RepositoryItems.Add(btnMap)
+    '    gcData.RepositoryItems.Add(btnMap)
 
-        Dim col As New DevExpress.XtraGrid.Columns.GridColumn()
-        col.Name = "Action"
-        col.FieldName = "Action"
-        col.Caption = "Action"
-        col.Visible = True
-        col.VisibleIndex = gvData.Columns.Count
-        col.ColumnEdit = btnMap
-        col.Width = 80
+    '    Dim col As New DevExpress.XtraGrid.Columns.GridColumn()
+    '    col.Name = "Action"
+    '    col.FieldName = "Action"
+    '    col.Caption = "Action"
+    '    col.Visible = True
+    '    col.VisibleIndex = gvData.Columns.Count
+    '    col.ColumnEdit = btnMap
+    '    col.Width = 80
 
-        gvData.Columns.Add(col)
-    End Sub
+    '    gvData.Columns.Add(col)
+    'End Sub
 
-    Private Sub btnMap_ButtonClick(sender As Object, e As DevExpress.XtraEditors.Controls.ButtonPressedEventArgs) Handles btnMap.ButtonClick
-        gvData.CloseEditor()
-        gvData.UpdateCurrentRow()
+    'Private Sub btnMap_ButtonClick(sender As Object, e As DevExpress.XtraEditors.Controls.ButtonPressedEventArgs) Handles btnMap.ButtonClick
+    '    gvData.CloseEditor()
+    '    gvData.UpdateCurrentRow()
 
-        If gvData.FocusedRowHandle < 0 Then Exit Sub
+    '    If gvData.FocusedRowHandle < 0 Then Exit Sub
 
-        Dim soId As Integer = Convert.ToInt32(gvData.GetFocusedRowCellValue("SOId"))
-        Dim itemId As Integer = Convert.ToInt32(gvData.GetFocusedRowCellValue("TItemId"))
-        Dim qty As Decimal = Convert.ToDecimal(gvData.GetFocusedRowCellValue("SOQty"))
+    '    Dim soId As Integer = Convert.ToInt32(gvData.GetFocusedRowCellValue("SOId"))
+    '    Dim itemId As Integer = Convert.ToInt32(gvData.GetFocusedRowCellValue("TItemId"))
+    '    Dim qty As Decimal = Convert.ToDecimal(gvData.GetFocusedRowCellValue("SOQty"))
 
-        Dim mdi As FrmMDIMain = TryCast(Me.MdiParent, FrmMDIMain)
-        If mdi Is Nothing Then
-            MsgBox("Sales Order form is not opened as MDI child")
-            Exit Sub
-        End If
+    '    Dim mdi As FrmMDIMain = TryCast(Me.MdiParent, FrmMDIMain)
+    '    If mdi Is Nothing Then
+    '        MsgBox("Sales Order form is not opened as MDI child")
+    '        Exit Sub
+    '    End If
 
-        For Each f As Form In mdi.MdiChildren
-            If TypeOf f Is FrmHelpMapping Then
-                f.Activate()
-                Exit Sub
-            End If
-        Next
-    End Sub
+    '    For Each f As Form In mdi.MdiChildren
+    '        If TypeOf f Is FrmHelpMapping Then
+    '            f.Activate()
+    '            Exit Sub
+    '        End If
+    '    Next
+    'End Sub
 
     Private Sub LoadSaleQtyDetail()
         Dim dsLocal As New DataSet()
@@ -562,13 +667,23 @@ ORDER BY SOId DESC"
     Private Sub gvData_DoubleClick(sender As Object, e As EventArgs) Handles gvData.DoubleClick
         If gvData.FocusedRowHandle < 0 Then Exit Sub
         FillData(gvData.FocusedRowHandle)
+        EditClickTime()
     End Sub
 
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
+        If checkRightsToAdd("SALES ORDER") = False Then
+            MsgBox("Unable To Add New Record", MsgBoxStyle.Information)
+            Exit Sub
+        End If
+
         AddClickTime()
     End Sub
 
     Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click
+        If checkRightsToEdit("SALES ORDER") = False Then
+            MsgBox("Unable To Edit Record", MsgBoxStyle.Information)
+            Exit Sub
+        End If
         If lblSOId.Text.Trim() = "" Then
             MsgBox("Please select a record to modify.", MsgBoxStyle.Information)
             Exit Sub
@@ -577,6 +692,7 @@ ORDER BY SOId DESC"
     End Sub
 
     Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
+
         If Not ValidateData() Then Exit Sub
 
         If edit_ins = 1 Then
@@ -590,6 +706,10 @@ ORDER BY SOId DESC"
     End Sub
 
     Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
+        If checkRightsToDelete("SALES ORDER") = False Then
+            MsgBox("Unable To Delete Record", MsgBoxStyle.Information)
+            Exit Sub
+        End If
         DeleteClickTime()
     End Sub
 
@@ -609,25 +729,6 @@ ORDER BY SOId DESC"
 
     Private Sub btnRefresh_Click(sender As Object, e As EventArgs) Handles btnRefresh.Click
         RefreshClickTime()
-    End Sub
-
-    Private Sub txtSOQty_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtSOQty.KeyPress
-        If Not Char.IsControl(e.KeyChar) AndAlso
-       Not Char.IsDigit(e.KeyChar) Then
-            e.Handled = True
-        End If
-    End Sub
-
-    Private Sub txtSORate_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtSORate.KeyPress
-        If Not Char.IsControl(e.KeyChar) AndAlso
-       Not Char.IsDigit(e.KeyChar) AndAlso
-       e.KeyChar <> "."c Then
-            e.Handled = True
-        End If
-
-        If e.KeyChar = "."c AndAlso txtSORate.Text.Contains(".") Then
-            e.Handled = True
-        End If
     End Sub
 
     Private Sub txtS_ItemName_TextChanged(sender As Object, e As EventArgs) Handles txtS_ItemName.TextChanged
@@ -663,6 +764,7 @@ ORDER BY SOId DESC"
     Private Sub lkpCustomerName_EditValueChanged(sender As Object, e As EventArgs) Handles lkpCustomerName.EditValueChanged
         If lkpCustomerName.EditValue Is Nothing _
             OrElse Val(lkpCustomerName.EditValue) = 0 Then
+
             txtAddress.Clear()
             Exit Sub
         End If
@@ -691,48 +793,80 @@ ORDER BY SOId DESC"
     End Sub
 
     Private Sub gvData_Click(sender As Object, e As EventArgs) Handles gvData.Click
+
         If gvData.FocusedRowHandle < 0 Then Exit Sub
 
         FillData(gvData.FocusedRowHandle)
+
         btnEdit.Enabled = True
         btnDelete.Enabled = True
         btnAdd.Enabled = False
 
+        'If gvData.FocusedColumn.FieldName = "Action" Then
 
-        If gvData.FocusedColumn.FieldName = "Action" Then
+        '    Dim unmappedQty As Double = Convert.ToDouble(gvData.GetFocusedRowCellValue("UnmappedQty"))
 
-            Dim unmappedQty As Double = Convert.ToDouble(gvData.GetFocusedRowCellValue("UnmappedQty"))
+        '    If unmappedQty <= 0 Then
+        '        MsgBox("Already mapped all quantity.", MsgBoxStyle.Information)
+        '        Exit Sub
+        '    End If
 
-            If unmappedQty <= 0 Then
-                MsgBox("Already mapped all quantity.", MsgBoxStyle.Information)
-                Exit Sub
+        '    Dim frm As New FrmHelpMapping()
+
+        '    frm.SOId = Convert.ToInt32(gvData.GetFocusedRowCellValue("SOId"))
+        '    frm.TItemId = Convert.ToInt32(gvData.GetFocusedRowCellValue("TItemId"))
+        '    frm.SOQty = Convert.ToDouble(gvData.GetFocusedRowCellValue("SOQty"))
+        '    frm.SORate = Convert.ToDouble(gvData.GetFocusedRowCellValue("SORate"))
+        '    frm.UnmappedQty = unmappedQty
+
+        '    AddHandler frm.FormClosed, Sub()
+        '                                   gridfill()
+        '                               End Sub
+        '    frm.StartPosition = FormStartPosition.CenterParent
+        '    frm.ShowDialog(Me)
+        '    RefreshClickTime()
+        'Else
+        'EditClickTime()
+        'End If
+    End Sub
+
+    'Private Sub dtpF_From_ValueChanged(sender As Object, e As EventArgs) Handles dtpF_From.ValueChanged
+    '    SetFinancialYearInPickers()
+    'End Sub
+
+    'Private Sub dtpF_To_ValueChanged(sender As Object, e As EventArgs) Handles dtpF_To.ValueChanged
+    '    SetFinancialYearInPickers()
+    'End Sub
+
+    Private Sub lkpCustomerName_DoubleClick(sender As Object, e As EventArgs) Handles lkpCustomerName.DoubleClick
+        M_callingForm_LedgerHelp = "frmsalesorder"
+        Dim frm As New FrmLedgerMaster()
+        frm.ShowDialog()
+    End Sub
+
+    Private Sub txtSOQty_KeyPress_1(sender As Object, e As KeyPressEventArgs) Handles txtSORate.KeyPress, txtSOQty.KeyPress
+        If e.KeyChar = Chr(13) Then
+            If Trim(sender.Text) = "" Then
+                sender.Text = "0"
             End If
+            SendKeys.Send("{Tab}")
+        End If
 
-            Dim frm As New FrmHelpMapping()
-
-            frm.SOId = Convert.ToInt32(gvData.GetFocusedRowCellValue("SOId"))
-            frm.TItemId = Convert.ToInt32(gvData.GetFocusedRowCellValue("TItemId"))
-            frm.SOQty = Convert.ToDouble(gvData.GetFocusedRowCellValue("SOQty"))
-            frm.SORate = Convert.ToDouble(gvData.GetFocusedRowCellValue("SORate"))
-            frm.UnmappedQty = unmappedQty
-
-            AddHandler frm.FormClosed, Sub()
-                                           gridfill()
-                                       End Sub
-            frm.StartPosition = FormStartPosition.CenterParent
-            frm.ShowDialog(Me)
-            RefreshClickTime()
-        Else
-            EditClickTime()
+        If e.KeyChar = Chr(8) Then
+            Exit Sub
+        End If
+        If Not sender.Text.Contains(".") Then
+            Point = False
+        End If
+        If e.KeyChar = Chr(46) And Point = False Then
+            Point = True
+            Exit Sub
+        End If
+        If checkNumber(Asc(e.KeyChar)) = False Then
+            e.KeyChar = Chr(0)
         End If
     End Sub
 
-    Private Sub dtpF_From_ValueChanged(sender As Object, e As EventArgs) Handles dtpF_From.ValueChanged
-        SetFinancialYearInPickers()
-    End Sub
-
-    Private Sub dtpF_To_ValueChanged(sender As Object, e As EventArgs) Handles dtpF_To.ValueChanged
-        SetFinancialYearInPickers()
-    End Sub
 #End Region
+
 End Class

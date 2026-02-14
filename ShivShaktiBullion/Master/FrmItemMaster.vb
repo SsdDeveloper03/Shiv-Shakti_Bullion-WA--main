@@ -581,10 +581,18 @@ Public Class FrmItemMaster
     End Sub
 
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
+        If checkRightsToAdd("ITEM MASTER") = False Then
+            MsgBox("Unable To Add New Record", MsgBoxStyle.Information)
+            Exit Sub
+        End If
         addClickTime()
     End Sub
 
     Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click
+        If checkRightsToEdit("ITEM MASTER") = False Then
+            MsgBox("Unable To Edit Record", MsgBoxStyle.Information)
+            Exit Sub
+        End If
         If lblItemId.Text.Trim() = "" Then
             MsgBox("Please select a record to modify.", MsgBoxStyle.Information)
             Exit Sub
@@ -606,6 +614,11 @@ Public Class FrmItemMaster
     End Sub
 
     Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
+        If checkRightsToDelete("ITEM MASTER") = False Then
+            MsgBox("Unable To Delete Record", MsgBoxStyle.Information)
+            Exit Sub
+        End If
+
         DeleteClickTime()
     End Sub
 

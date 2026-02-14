@@ -15,7 +15,7 @@ Public Class FrmPurchaseOrder
     Dim ds As New DataSet
     Dim sql_query As String
     Dim edit_ins As Integer = -1
-    Dim flg As Boolean
+    Dim flg, Point As Boolean
 #End Region
 
 #Region "Function"
@@ -39,11 +39,11 @@ Public Class FrmPurchaseOrder
         Return cnt > 0
     End Function
 
-    Private Function IsPONumberExists(poNumber As String, poId As Integer) As Boolean
-        sql_query = "SELECT COUNT(*) FROM tbl_PurchaseOrder " & "WHERE PONumber = '" & poNumber.Replace("'", "''") & "'" & " AND POId <> " & poId
-        Dim cnt As Integer = Convert.ToInt32(obj.ScalarExecute(sql_query))
-        Return cnt > 0
-    End Function
+    'Private Function IsPONumberExists(poNumber As String, poId As Integer) As Boolean
+    '    sql_query = "SELECT COUNT(*) FROM tbl_PurchaseOrder " & "WHERE PONumber = '" & poNumber.Replace("'", "''") & "'" & " AND POId <> " & poId
+    '    Dim cnt As Integer = Convert.ToInt32(obj.ScalarExecute(sql_query))
+    '    Return cnt > 0
+    'End Function
 
     Private Function ValidateData() As Boolean
         If txtPONo.Text.Trim() = "" Then
@@ -52,11 +52,11 @@ Public Class FrmPurchaseOrder
             Return False
         End If
 
-        If txtPONumber.Text.Trim() = "" Then
-            MsgBox("Purchase Number is required.", MsgBoxStyle.Information)
-            txtPONumber.Focus()
-            Return False
-        End If
+        'If txtPONumber.Text.Trim() = "" Then
+        '    MsgBox("Purchase Number is required.", MsgBoxStyle.Information)
+        '    txtPONumber.Focus()
+        '    Return False
+        'End If
 
         Dim currentPOId As Integer = Val(lblPOId.Text)
 
@@ -66,11 +66,11 @@ Public Class FrmPurchaseOrder
             Return False
         End If
 
-        If IsPONumberExists(txtPONumber.Text.Trim(), currentPOId) Then
-            MsgBox("Purchase Order Number already exists.", MsgBoxStyle.Information)
-            txtPONumber.Focus()
-            Return False
-        End If
+        'If IsPONumberExists(txtPONumber.Text.Trim(), currentPOId) Then
+        '    MsgBox("Purchase Order Number already exists.", MsgBoxStyle.Information)
+        '    txtPONumber.Focus()
+        '    Return False
+        'End If
 
         If lkpVendorName.EditValue Is Nothing Then
             MsgBox("Please select a Vendor.", MsgBoxStyle.Information)
@@ -112,7 +112,8 @@ Public Class FrmPurchaseOrder
     End Function
 
     Private Sub CalculateTotal()
-        txtTotalRate.Text = Format(Val(txtPORate.Text) * Val(txtPOQty.Text), "0.00")
+        txtTotalRate.Text = (Val(txtPORate.Text) * Val(txtPOQty.Text)).ToString("N3")
+
     End Sub
 #End Region
 
@@ -123,14 +124,15 @@ Public Class FrmPurchaseOrder
         sql_query = "
 SELECT *
 FROM View_POMaster
-WHERE PODate BETWEEN '" & Format(M_YrStart, "yyyy-MM-dd") & "'
-                  AND '" & Format(M_YrEnd, "yyyy-MM-dd") & "'
+WHERE cast(PODate As Date) BETWEEN '" & Format(dtpF_From.Value.Date, "yyyy-MM-dd") & "'
+                  AND '" & Format(dtpF_To.Value.Date, "yyyy-MM-dd") & "'
 ORDER BY POId DESC"
         obj.LoadData(sql_query, ds)
 
         gcData.DataSource = ds.Tables(0)
 
         gvData.OptionsView.ColumnAutoWidth = False
+        gvData.BestFitMaxRowCount = -1
         gvData.BestFitColumns()
 
         gvData.Columns("POId").Visible = False
@@ -158,6 +160,29 @@ ORDER BY POId DESC"
         gvData.Columns("PORate").Caption = "Rate"
         gvData.Columns("POTotal").Caption = "Total"
 
+        gvData.Columns("POQty").ColumnEdit = New DevExpress.XtraEditors.Repository.RepositoryItemTextEdit()
+        gvData.Columns("POQty").ColumnEdit.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+        gvData.Columns("POQty").ColumnEdit.DisplayFormat.FormatString = "N3"
+        gvData.Columns("POQty").SummaryItem.SummaryType = DevExpress.Data.SummaryItemType.Sum
+        gvData.Columns("POQty").SummaryItem.DisplayFormat = "{0:N3}"
+
+        gvData.Columns("PORate").ColumnEdit = New DevExpress.XtraEditors.Repository.RepositoryItemTextEdit()
+        gvData.Columns("PORate").ColumnEdit.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+        gvData.Columns("PORate").ColumnEdit.DisplayFormat.FormatString = "N3"
+
+        gvData.Columns("POPendingQty").ColumnEdit = New DevExpress.XtraEditors.Repository.RepositoryItemTextEdit()
+        gvData.Columns("POPendingQty").ColumnEdit.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+        gvData.Columns("POPendingQty").ColumnEdit.DisplayFormat.FormatString = "N3"
+        gvData.Columns("POPendingQty").SummaryItem.SummaryType = DevExpress.Data.SummaryItemType.Sum
+        gvData.Columns("POPendingQty").SummaryItem.DisplayFormat = "{0:N3}"
+
+
+        gvData.Columns("POTotal").ColumnEdit = New DevExpress.XtraEditors.Repository.RepositoryItemTextEdit()
+        gvData.Columns("POTotal").ColumnEdit.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric
+        gvData.Columns("POTotal").ColumnEdit.DisplayFormat.FormatString = "N3"
+        gvData.Columns("POTotal").SummaryItem.SummaryType = DevExpress.Data.SummaryItemType.Sum
+        gvData.Columns("POTotal").SummaryItem.DisplayFormat = "{0:N3}"
+
         gvData.Columns("LedgerName").SummaryItem.SummaryType = DevExpress.Data.SummaryItemType.Count
         gvData.Columns("LedgerName").SummaryItem.DisplayFormat = "Record: {0}"
 
@@ -165,7 +190,7 @@ ORDER BY POId DESC"
         RestoreLayout(gvData, "frmPurchaseOrder")
     End Sub
 
-    Private Sub ComboFillVendor(ByVal lkpVendorName As DevExpress.XtraEditors.LookUpEdit, ByVal sql_query As String)
+    Public Sub ComboFillVendor(ByVal sql_query As String)
         Dim dsVendor As New DataSet
         obj.LoadData(sql_query, dsVendor)
 
@@ -289,6 +314,7 @@ ORDER BY POId DESC"
         txtPOQty.Clear()
         txtPORate.Clear()
         txtTotalRate.Clear()
+        dtpPODate.Value = Today()
 
         txtRemark.Clear()
         dtpPODate.Checked = False
@@ -304,9 +330,10 @@ ORDER BY POId DESC"
             obj.AddCmdParameter("@PODate", Dtype.DateTime, GetPODateValue(), ParaDirection.Input, True)
             obj.AddCmdParameter("@LedgerId", Dtype.int, Val(lkpVendorName.EditValue), ParaDirection.Input, True)
             obj.AddCmdParameter("@TItemId", Dtype.int, Val(lkpItemName.EditValue), ParaDirection.Input, True)
-            obj.AddCmdParameter("@POQty", Dtype.varchar, txtPOQty.Text.Trim(), ParaDirection.Input, True)
-            obj.AddCmdParameter("@PORate", Dtype.varchar, txtPORate.Text.Trim(), ParaDirection.Input, True)
-            obj.AddCmdParameter("@POTotal", Dtype.varchar, txtTotalRate.Text.Trim(), ParaDirection.Input, True)
+            obj.AddCmdParameter("@POQty", Dtype.float, Val(txtPOQty.Text), ParaDirection.Input, True)
+            obj.AddCmdParameter("@POPendingQty", Dtype.float, Val(txtPOQty.Text), ParaDirection.Input, True)
+            obj.AddCmdParameter("@PORate", Dtype.float, txtPORate.Text.Trim(), ParaDirection.Input, True)
+            obj.AddCmdParameter("@POTotal", Dtype.float, txtTotalRate.Text.Trim(), ParaDirection.Input, True)
             obj.AddCmdParameter("@Remark", Dtype.nvarchar, txtRemark.Text.Trim(), ParaDirection.Input, True)
             obj.AddCmdParameter("@CreatedBy", Dtype.int, loggedUserId, ParaDirection.Input, True)
             obj.AddCmdParameter("@CreatedDtm", Dtype.DateTime, Date.Now, ParaDirection.Input, True)
@@ -333,9 +360,10 @@ ORDER BY POId DESC"
             obj.AddCmdParameter("@PODate", Dtype.DateTime, GetPODateValue(), ParaDirection.Input, True)
             obj.AddCmdParameter("@LedgerId", Dtype.int, Val(lkpVendorName.EditValue), ParaDirection.Input, True)
             obj.AddCmdParameter("@TItemId", Dtype.int, Val(lkpItemName.EditValue), ParaDirection.Input, True)
-            obj.AddCmdParameter("@POQty", Dtype.varchar, txtPOQty.Text.Trim(), ParaDirection.Input, True)
-            obj.AddCmdParameter("@PORate", Dtype.varchar, txtPORate.Text.Trim(), ParaDirection.Input, True)
-            obj.AddCmdParameter("@POTotal", Dtype.varchar, txtTotalRate.Text.Trim(), ParaDirection.Input, True)
+            obj.AddCmdParameter("@POQty", Dtype.float, txtPOQty.Text.Trim(), ParaDirection.Input, True)
+            obj.AddCmdParameter("@POPendingQty", Dtype.float, Val(txtPOQty.Text), ParaDirection.Input, True)
+            obj.AddCmdParameter("@PORate", Dtype.float, txtPORate.Text.Trim(), ParaDirection.Input, True)
+            obj.AddCmdParameter("@POTotal", Dtype.float, txtTotalRate.Text.Trim(), ParaDirection.Input, True)
             obj.AddCmdParameter("@Remark", Dtype.nvarchar, txtRemark.Text.Trim(), ParaDirection.Input, True)
             obj.AddCmdParameter("@ModifiedBy", Dtype.int, loggedUserId, ParaDirection.Input, True)
             obj.AddCmdParameter("@ModifiedDtm", Dtype.DateTime, Date.Now, ParaDirection.Input, True)
@@ -377,7 +405,8 @@ ORDER BY POId DESC"
 #Region "Event"
     Private Sub LoadTime()
         ComboFillItem(lkpItemName, "SELECT TItemId, TItemName FROM tbl_TItemMaster ORDER BY TItemName")
-        ComboFillVendor(lkpVendorName, "SELECT LedgerId, LedgerName, Address1, Address2, City, PhoneNo FROM tbl_LedgerMaster WHERE G_Id = 6 ORDER BY LedgerName")
+        ComboFillVendor("SELECT LedgerId, LedgerName, Address1, Address2, City, PhoneNo FROM tbl_LedgerMaster WHERE G_Id = 6 ORDER BY LedgerName")
+        lkpVendorName.Properties.Columns("LedgerName").Width = 350
         gridFill()
 
         btnAdd.Enabled = True
@@ -474,11 +503,12 @@ ORDER BY POId DESC"
     End Sub
 
     Private Sub FrmPurchaseOrder_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        dtpF_From.Value = M_YrStart
+        dtpF_To.Value = M_YrEnd
+
         ApplyLanguage()
         LoadTime()
         LoadPurchaseQtyDetail()
-        dtpF_From.Value = M_YrStart
-        dtpF_To.Value = M_YrEnd
     End Sub
     Private Sub LoadPurchaseQtyDetail()
         Dim dsLocal As New DataSet()
@@ -499,10 +529,19 @@ ORDER BY POId DESC"
     End Sub
 
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
+        If checkRightsToAdd("PURCHASE ORDER") = False Then
+            MsgBox("Unable To Add New Record", MsgBoxStyle.Information)
+            Exit Sub
+        End If
+
         AddClickTime()
     End Sub
 
     Private Sub btnEdit_Click(sender As Object, e As EventArgs) Handles btnEdit.Click
+        If checkRightsToEdit("PURCHASE ORDER") = False Then
+            MsgBox("Unable To Edit Record", MsgBoxStyle.Information)
+            Exit Sub
+        End If
         If lblPOId.Text.Trim() = "" Then
             MsgBox("Please select a record to modify.", MsgBoxStyle.Exclamation)
             Exit Sub
@@ -524,6 +563,10 @@ ORDER BY POId DESC"
     End Sub
 
     Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
+        If checkRightsToDelete("PURCHASE ORDER") = False Then
+            MsgBox("Unable To Delete Record", MsgBoxStyle.Information)
+            Exit Sub
+        End If
         DeleteClickTime()
     End Sub
 
@@ -545,24 +588,40 @@ ORDER BY POId DESC"
         RefreshClickTime()
     End Sub
 
-    Private Sub txtPOQty_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtPOQty.KeyPress
-        If Not Char.IsControl(e.KeyChar) AndAlso
-       Not Char.IsDigit(e.KeyChar) Then
-            e.Handled = True
+    Private Sub txtPOQty_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtPOQty.KeyPress, txtPORate.KeyPress
+        If e.KeyChar = Chr(13) Then
+            If Trim(sender.Text) = "" Then
+                sender.Text = "0"
+            End If
+            SendKeys.Send("{Tab}")
+        End If
+
+        If e.KeyChar = Chr(8) Then
+            Exit Sub
+        End If
+        If Not sender.Text.Contains(".") Then
+            Point = False
+        End If
+        If e.KeyChar = Chr(46) And Point = False Then
+            Point = True
+            Exit Sub
+        End If
+        If checkNumber(Asc(e.KeyChar)) = False Then
+            e.KeyChar = Chr(0)
         End If
     End Sub
 
-    Private Sub txtPORate_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtPORate.KeyPress
-        If Not Char.IsControl(e.KeyChar) AndAlso
-       Not Char.IsDigit(e.KeyChar) AndAlso
-       e.KeyChar <> "."c Then
-            e.Handled = True
-        End If
+    'Private Sub txtPORate_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtPORate.KeyPress
+    '    If Not Char.IsControl(e.KeyChar) AndAlso
+    '   Not Char.IsDigit(e.KeyChar) AndAlso
+    '   e.KeyChar <> "."c Then
+    '        e.Handled = True
+    '    End If
 
-        If e.KeyChar = "."c AndAlso txtPORate.Text.Contains(".") Then
-            e.Handled = True
-        End If
-    End Sub
+    '    If e.KeyChar = "."c AndAlso txtPORate.Text.Contains(".") Then
+    '        e.Handled = True
+    '    End If
+    'End Sub
 
     Private Sub txtS_ItemName_TextChanged(sender As Object, e As EventArgs) Handles txtS_ItemName.TextChanged
         gvData.Columns("ItemName").FilterInfo = New ColumnFilterInfo("[ItemName] LIKE '%" & txtS_ItemName.Text & "%'")
@@ -626,6 +685,16 @@ ORDER BY POId DESC"
         SaveLayout(gvData, "FrmPurchaseOrder", Me)
     End Sub
 
+
+
+    Private Sub lkpVendorName_DoubleClick(sender As Object, e As EventArgs) Handles lkpVendorName.DoubleClick
+        M_callingForm_LedgerHelp = "frmPurchesOrder"
+        Dim frm As New FrmLedgerMaster()
+        frm.Show()
+    End Sub
+
+
+
     Private Sub gvData_Click(sender As Object, e As EventArgs) Handles gvData.Click
         If gvData.FocusedRowHandle < 0 Then Exit Sub
 
@@ -634,7 +703,6 @@ ORDER BY POId DESC"
         btnDelete.Enabled = True
         btnAdd.Enabled = False
     End Sub
-
 
 #End Region
 End Class

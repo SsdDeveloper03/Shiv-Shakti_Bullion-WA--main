@@ -87,6 +87,33 @@
     <Reference Include="DevExpress.XtraGrid.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
     <Reference Include="DevExpress.XtraLayout.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
     <Reference Include="DevExpress.XtraPrinting.v17.1, Version=17.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="Stimulsoft.Base">
+      <HintPath>C:\Sunrise Trasport\bin\Debug\Stimulsoft.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Controls">
+      <HintPath>C:\Sunrise Trasport\bin\Debug\Stimulsoft.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Controls.Win">
+      <HintPath>C:\Sunrise Trasport\bin\Debug\Stimulsoft.Controls.Win.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Editor">
+      <HintPath>C:\Sunrise Trasport\bin\Debug\Stimulsoft.Editor.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report">
+      <HintPath>C:\Sunrise Trasport\bin\Debug\Stimulsoft.Report.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report.Check">
+      <HintPath>C:\Sunrise Trasport\bin\Debug\Stimulsoft.Report.Check.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report.Design">
+      <HintPath>C:\Sunrise Trasport\bin\Debug\Stimulsoft.Report.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report.Helper">
+      <HintPath>C:\Sunrise Trasport\bin\Debug\Stimulsoft.Report.Helper.dll</HintPath>
+    </Reference>
+    <Reference Include="Stimulsoft.Report.Win">
+      <HintPath>C:\Sunrise Trasport\bin\Debug\Stimulsoft.Report.Win.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data" />
@@ -144,10 +171,34 @@
       <DependentUpon>FrmLogin.vb</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="FrmReportViewer_Stimul.designer.vb">
+      <DependentUpon>FrmReportViewer_Stimul.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReportViewer_Stimul.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Help\FrmHelpMapping.Designer.vb">
       <DependentUpon>FrmHelpMapping.vb</DependentUpon>
     </Compile>
     <Compile Include="Help\FrmHelpMapping.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Help\FrmPOSelection.Designer.vb">
+      <DependentUpon>FrmPOSelection.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Help\FrmPOSelection.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Help\FrmSOSelection.designer.vb">
+      <DependentUpon>FrmSOSelection.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Help\FrmSOSelection.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mapping\FrmMapping.Designer.vb">
+      <DependentUpon>FrmMapping.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Mapping\FrmMapping.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Master\FrmBusinessInfoMaster.Designer.vb">
@@ -174,6 +225,18 @@
     <Compile Include="Master\FrmLedgerMaster.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Master\FrmSODeliveryChallan.Designer.vb">
+      <DependentUpon>FrmSODeliveryChallan.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Master\FrmSODeliveryChallan.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Master\FrmPODeliveryChallan.Designer.vb">
+      <DependentUpon>FrmPODeliveryChallan.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Master\FrmPODeliveryChallan.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Master\FrmUserMaster.Designer.vb">
       <DependentUpon>FrmUserMaster.vb</DependentUpon>
     </Compile>
@@ -195,10 +258,28 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="Utility\FrmRunQuery.Designer.vb">
+      <DependentUpon>FrmRunQuery.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Utility\FrmRunQuery.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Utility\FrmUserRightsMaster.Designer.vb">
+      <DependentUpon>FrmUserRightsMaster.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Utility\FrmUserRightsMaster.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="View\FrmLrChallan .Designer.vb">
       <DependentUpon>FrmLrChallan .vb</DependentUpon>
     </Compile>
     <Compile Include="View\FrmLrChallan .vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FrmPurchesDeliveryReport.Designer.vb">
+      <DependentUpon>FrmPurchesDeliveryReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="View\FrmPurchesDeliveryReport.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="View\FrmPurchesReport.Designer.vb">
@@ -207,10 +288,22 @@
     <Compile Include="View\FrmPurchesReport.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="View\FrmSalesDeliveryReport.Designer.vb">
+      <DependentUpon>FrmSalesDeliveryReport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="View\FrmSalesDeliveryReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="View\FrmSalesReport.Designer.vb">
       <DependentUpon>FrmSalesReport.vb</DependentUpon>
     </Compile>
     <Compile Include="View\FrmSalesReport.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\FrmStockTransactions.Designer.vb">
+      <DependentUpon>FrmStockTransactions.vb</DependentUpon>
+    </Compile>
+    <Compile Include="View\FrmStockTransactions.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="WaitForm1.Designer.vb">
@@ -236,14 +329,32 @@
     <EmbeddedResource Include="FrmMDIMain.resx">
       <DependentUpon>FrmMDIMain.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FrmReportViewer_Stimul.resx">
+      <DependentUpon>FrmReportViewer_Stimul.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Help\FrmHelpMapping.resx">
       <DependentUpon>FrmHelpMapping.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Help\FrmPOSelection.resx">
+      <DependentUpon>FrmPOSelection.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Help\FrmSOSelection.resx">
+      <DependentUpon>FrmSOSelection.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Mapping\FrmMapping.resx">
+      <DependentUpon>FrmMapping.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Master\FrmItemMaster.resx">
       <DependentUpon>FrmItemMaster.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Master\FrmLedgerMaster.resx">
       <DependentUpon>FrmLedgerMaster.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Master\FrmSODeliveryChallan.resx">
+      <DependentUpon>FrmSODeliveryChallan.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Master\FrmPODeliveryChallan.resx">
+      <DependentUpon>FrmPODeliveryChallan.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\licenses.licx" />
     <EmbeddedResource Include="My Project\Resources.resx">
@@ -252,14 +363,29 @@
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Utility\FrmRunQuery.resx">
+      <DependentUpon>FrmRunQuery.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Utility\FrmUserRightsMaster.resx">
+      <DependentUpon>FrmUserRightsMaster.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="View\FrmLrChallan .resx">
       <DependentUpon>FrmLrChallan .vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FrmPurchesDeliveryReport.resx">
+      <DependentUpon>FrmPurchesDeliveryReport.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="View\FrmPurchesReport.resx">
       <DependentUpon>FrmPurchesReport.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="View\FrmSalesDeliveryReport.resx">
+      <DependentUpon>FrmSalesDeliveryReport.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="View\FrmSalesReport.resx">
       <DependentUpon>FrmSalesReport.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\FrmStockTransactions.resx">
+      <DependentUpon>FrmStockTransactions.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="WaitForm1.resx">
       <DependentUpon>WaitForm1.vb</DependentUpon>

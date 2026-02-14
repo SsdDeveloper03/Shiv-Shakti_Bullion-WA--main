@@ -157,7 +157,7 @@ Public Class FrmLedgerMaster
             End If
 
             If checkLedgerCode() = True Then
-                MsgBox("Same Customer Number Found, Get New Number", MsgBoxStyle.Critical)
+                '    MsgBox("Same Customer Number Found, Get New Number", MsgBoxStyle.Critical)
                 getLedgerCode()
             End If
 
@@ -511,7 +511,8 @@ Public Class FrmLedgerMaster
 
         setTaxation()
         edit_ins = 1
-        txtLedgerCode.Focus()
+        'txtLedgerCode.Focus()
+        cmbCustType.Focus()
     End Sub
 
     Public Sub editClickTime()
@@ -576,6 +577,7 @@ Public Class FrmLedgerMaster
         txtIsBlock.Clear()
         txtBlackListReason.Clear()
         txtCountryCode.Clear()
+
 
         lblLedgerId.Text = "LedgerId"
         'grdParaList.Rows.Clear()
@@ -867,11 +869,11 @@ Public Class FrmLedgerMaster
             txtLedgerName.Focus()
             Return False
         End If
-        If checkLedgerCode() = True Then
-            MsgBox("Customer Code Already Exists, Please Specify Another One", MsgBoxStyle.Critical)
-            txtLedgerCode.Focus()
-            Return False
-        End If
+        'If checkLedgerCode() = True Then
+        '    MsgBox("Customer Code Already Exists, Please Specify Another One", MsgBoxStyle.Critical)
+        '    txtLedgerCode.Focus()
+        '    Return False
+        'End If
 
         If Trim(txtMobile.Text) = "" Then
             Dim dr1 As DialogResult
@@ -940,20 +942,6 @@ Public Class FrmLedgerMaster
                 cmbTaxation.Items.Add("IGST")
                 Exit Select
         End Select
-
-        'If M_CompanyWiseMiscMaster = "Yes" Then
-        '    ComboFill(cmbCustType, "Select MiscId , MiscName From Tbl_MiscMaster Where CId = " & M_CId & " And MiscType = 'Customer Type' Order By MiscName")
-        'Else
-        '    ComboFill(cmbCustType, "Select MiscId , MiscName From Tbl_MiscMaster Where MiscType = 'Customer Type' Order By MiscName")
-        'End If
-        'If M_CompanyWiseMiscMaster = "yes" Then
-        '    ComboFill(cmbCustType,
-        '        "SELECT G_Id, G_Name 
-        'FROM Tbl_GroupMaster 
-        'WHERE G_Id IN (11,6)
-        'ORDER BY G_Name")
-        'End If
-
         ComboFill(cmbCustType, "select g_id, g_name from tbl_groupmaster where g_id in (11,6)order by g_name")
 
         cmbCustType.SelectedIndex = 0
@@ -989,21 +977,27 @@ Public Class FrmLedgerMaster
         txtAcContactNo.CharacterCasing = CharacterCasing.Upper
         txtCity.CharacterCasing = CharacterCasing.Upper
         txtCountry.CharacterCasing = CharacterCasing.Upper
+
+        If M_callingForm_LedgerHelp <> "" Then
+            btnAdd.PerformClick()
+            cmbCustType.SelectedValue = 11
+            txtLedgerName.Focus()
+        End If
     End Sub
 
     Private Sub btnAdd_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnAdd.Click
-        'If checkRightsToAdd("LEDGER MASTER") = False Then
-        '    MsgBox("Unable To Add New Record", MsgBoxStyle.Information)
-        '    Exit Sub
-        'End If
+        If checkRightsToAdd("LEDGER MASTER") = False Then
+            MsgBox("Unable To Add New Record", MsgBoxStyle.Information)
+            Exit Sub
+        End If
         addClickTime()
     End Sub
 
     Private Sub btnEdit_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnEdit.Click
-        'If checkRightsToEdit("LEDGER MASTER") = False Then
-        '    MsgBox("Unable To Edit Record", MsgBoxStyle.Information)
-        '    Exit Sub
-        'End If
+        If checkRightsToEdit("LEDGER MASTER") = False Then
+            MsgBox("Unable To Edit Record", MsgBoxStyle.Information)
+            Exit Sub
+        End If
 
         editClickTime()
     End Sub
@@ -1104,13 +1098,27 @@ Public Class FrmLedgerMaster
 
         saveClickTime()
         RefreshClickTime()
+
+        Select Case M_callingForm_LedgerHelp
+            Case "frmsalesorder"
+                FrmSalesOrder.ComboFillCustomer("SELECT LedgerId, LedgerName, Address1, Address2, City, PhoneNo FROM tbl_LedgerMaster WHERE G_Id = 11 ORDER BY LedgerName")
+                FrmSalesOrder.lkpCustomerName.EditValue = Val(lblLedgerId.Text)
+                Me.Close()
+                Exit Select
+            Case "frmPurchesOrder"
+                FrmPurchaseOrder.ComboFillVendor("SELECT LedgerId, LedgerName, Address1, Address2, City, PhoneNo FROM tbl_LedgerMaster WHERE G_Id = 6 ORDER BY LedgerName")
+                FrmPurchaseOrder.lkpVendorName.EditValue = Val(lblLedgerId.Text)
+                Me.Close()
+                Exit Select
+        End Select
+        M_callingForm_LedgerHelp = ""
     End Sub
 
     Private Sub btnDelete_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnDelete.Click
-        'If checkRightsToDelete("LEDGER MASTER") = False Then
-        '    MsgBox("Unable To Delete Record", MsgBoxStyle.Information)
-        '    Exit Sub
-        'End If
+        If checkRightsToDelete("LEDGER MASTER") = False Then
+            MsgBox("Unable To Delete Record", MsgBoxStyle.Information)
+            Exit Sub
+        End If
 
         Dim dr As DialogResult
         dr = MsgBox("Sure To Delete ?", MsgBoxStyle.YesNo)
@@ -1221,28 +1229,9 @@ Public Class FrmLedgerMaster
         If e.KeyChar = Chr(8) Then
             Exit Sub
         End If
-        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
-            e.Handled = True
+        If checkNumber(Asc(e.KeyChar)) = False Then
+            e.KeyChar = Chr(0)
         End If
-        If Char.IsDigit(e.KeyChar) AndAlso txtMobile.Text.Length >= 10 Then
-            e.Handled = True
-        End If
-        If Char.IsDigit(e.KeyChar) AndAlso txtMobileNo2.Text.Length >= 10 Then
-            e.Handled = True
-        End If
-        If Char.IsDigit(e.KeyChar) AndAlso txtF_MobileNo.Text.Length >= 10 Then
-            e.Handled = True
-        End If
-        'If Char.IsDigit(e.KeyChar) AndAlso txtPhone.Text.Length >= 10 Then
-        '    e.Handled = True
-        'End If
-        'If e.KeyChar = Chr(27) Then
-        '    'grdItems.Focus()
-        'End If
-
-        'If checkNumber(Asc(e.KeyChar)) = False Then
-        '    e.KeyChar = Chr(0)
-        'End If
     End Sub
 
     Private Sub cmbUnder_Enter(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cmbPromoSMS.Enter, cmbTaxation.Enter, cmbCustType.Enter
@@ -1367,6 +1356,8 @@ Public Class FrmLedgerMaster
     Private Sub SaveLayoutToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SaveLayoutToolStripMenuItem.Click
         SaveLayout(gvData, "FrmLedgerMaster", Me)
     End Sub
+
+
 End Class
 
 '#Region "City/State/Country Help"

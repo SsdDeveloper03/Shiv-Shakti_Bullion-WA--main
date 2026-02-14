@@ -62,11 +62,9 @@ Partial Class FrmItemMaster
         Me.gbMainDetail.Controls.Add(Me.txtTItemCode)
         Me.gbMainDetail.Controls.Add(Me.lblTItemCode)
         Me.gbMainDetail.Font = New System.Drawing.Font("Verdana", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.gbMainDetail.Location = New System.Drawing.Point(13, 2)
-        Me.gbMainDetail.Margin = New System.Windows.Forms.Padding(4)
+        Me.gbMainDetail.Location = New System.Drawing.Point(10, 2)
         Me.gbMainDetail.Name = "gbMainDetail"
-        Me.gbMainDetail.Padding = New System.Windows.Forms.Padding(4)
-        Me.gbMainDetail.Size = New System.Drawing.Size(1247, 114)
+        Me.gbMainDetail.Size = New System.Drawing.Size(935, 93)
         Me.gbMainDetail.TabIndex = 8
         Me.gbMainDetail.TabStop = False
         Me.gbMainDetail.Text = "Item Details"
@@ -77,10 +75,9 @@ Partial Class FrmItemMaster
         Me.chkIsActive.Checked = True
         Me.chkIsActive.CheckState = System.Windows.Forms.CheckState.Checked
         Me.chkIsActive.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.chkIsActive.Location = New System.Drawing.Point(372, 27)
-        Me.chkIsActive.Margin = New System.Windows.Forms.Padding(4)
+        Me.chkIsActive.Location = New System.Drawing.Point(279, 22)
         Me.chkIsActive.Name = "chkIsActive"
-        Me.chkIsActive.Size = New System.Drawing.Size(99, 27)
+        Me.chkIsActive.Size = New System.Drawing.Size(79, 22)
         Me.chkIsActive.TabIndex = 2
         Me.chkIsActive.TabStop = False
         Me.chkIsActive.Text = "Is Active"
@@ -89,11 +86,10 @@ Partial Class FrmItemMaster
         'txtTItemName
         '
         Me.txtTItemName.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtTItemName.Location = New System.Drawing.Point(119, 70)
-        Me.txtTItemName.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtTItemName.Location = New System.Drawing.Point(89, 57)
         Me.txtTItemName.MaxLength = 50
         Me.txtTItemName.Name = "txtTItemName"
-        Me.txtTItemName.Size = New System.Drawing.Size(352, 30)
+        Me.txtTItemName.Size = New System.Drawing.Size(265, 26)
         Me.txtTItemName.TabIndex = 1
         '
         'lblTItemName
@@ -101,10 +97,9 @@ Partial Class FrmItemMaster
         Me.lblTItemName.AutoSize = True
         Me.lblTItemName.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTItemName.ForeColor = System.Drawing.Color.Black
-        Me.lblTItemName.Location = New System.Drawing.Point(9, 74)
-        Me.lblTItemName.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.lblTItemName.Location = New System.Drawing.Point(7, 60)
         Me.lblTItemName.Name = "lblTItemName"
-        Me.lblTItemName.Size = New System.Drawing.Size(95, 23)
+        Me.lblTItemName.Size = New System.Drawing.Size(77, 18)
         Me.lblTItemName.TabIndex = 30
         Me.lblTItemName.Text = "Item Name"
         '
@@ -113,11 +108,10 @@ Partial Class FrmItemMaster
         Me.txtTItemCode.BackColor = System.Drawing.Color.BlanchedAlmond
         Me.txtTItemCode.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
         Me.txtTItemCode.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtTItemCode.Location = New System.Drawing.Point(119, 25)
-        Me.txtTItemCode.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtTItemCode.Location = New System.Drawing.Point(89, 20)
         Me.txtTItemCode.MaxLength = 50
         Me.txtTItemCode.Name = "txtTItemCode"
-        Me.txtTItemCode.Size = New System.Drawing.Size(133, 30)
+        Me.txtTItemCode.Size = New System.Drawing.Size(101, 26)
         Me.txtTItemCode.TabIndex = 0
         '
         'lblTItemCode
@@ -125,10 +119,9 @@ Partial Class FrmItemMaster
         Me.lblTItemCode.AutoSize = True
         Me.lblTItemCode.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblTItemCode.ForeColor = System.Drawing.Color.Black
-        Me.lblTItemCode.Location = New System.Drawing.Point(16, 29)
-        Me.lblTItemCode.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.lblTItemCode.Location = New System.Drawing.Point(12, 24)
         Me.lblTItemCode.Name = "lblTItemCode"
-        Me.lblTItemCode.Size = New System.Drawing.Size(89, 23)
+        Me.lblTItemCode.Size = New System.Drawing.Size(72, 18)
         Me.lblTItemCode.TabIndex = 28
         Me.lblTItemCode.Text = "Item Code"
         '
@@ -137,11 +130,10 @@ Partial Class FrmItemMaster
         Me.txtSItemName.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.txtSItemName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
         Me.txtSItemName.Font = New System.Drawing.Font("Verdana", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSItemName.Location = New System.Drawing.Point(806, 717)
-        Me.txtSItemName.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtSItemName.Location = New System.Drawing.Point(604, 583)
         Me.txtSItemName.MaxLength = 50
         Me.txtSItemName.Name = "txtSItemName"
-        Me.txtSItemName.Size = New System.Drawing.Size(180, 30)
+        Me.txtSItemName.Size = New System.Drawing.Size(136, 26)
         Me.txtSItemName.TabIndex = 6
         '
         'lblF_LedgerName
@@ -150,10 +142,9 @@ Partial Class FrmItemMaster
         Me.lblF_LedgerName.AutoSize = True
         Me.lblF_LedgerName.Font = New System.Drawing.Font("Verdana", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblF_LedgerName.ForeColor = System.Drawing.Color.Black
-        Me.lblF_LedgerName.Location = New System.Drawing.Point(695, 722)
-        Me.lblF_LedgerName.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.lblF_LedgerName.Location = New System.Drawing.Point(521, 587)
         Me.lblF_LedgerName.Name = "lblF_LedgerName"
-        Me.lblF_LedgerName.Size = New System.Drawing.Size(107, 20)
+        Me.lblF_LedgerName.Size = New System.Drawing.Size(84, 17)
         Me.lblF_LedgerName.TabIndex = 297
         Me.lblF_LedgerName.Text = "Item Name"
         '
@@ -162,15 +153,13 @@ Partial Class FrmItemMaster
         Me.gcData.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.gcData.EmbeddedNavigator.Margin = New System.Windows.Forms.Padding(4)
         Me.gcData.Font = New System.Drawing.Font("Calibri", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.gcData.Location = New System.Drawing.Point(13, 124)
+        Me.gcData.Location = New System.Drawing.Point(10, 101)
         Me.gcData.LookAndFeel.SkinName = "Office 2010 Blue"
         Me.gcData.LookAndFeel.UseDefaultLookAndFeel = False
         Me.gcData.MainView = Me.gvData
-        Me.gcData.Margin = New System.Windows.Forms.Padding(4)
         Me.gcData.Name = "gcData"
-        Me.gcData.Size = New System.Drawing.Size(1247, 576)
+        Me.gcData.Size = New System.Drawing.Size(935, 468)
         Me.gcData.TabIndex = 300
         Me.gcData.ViewCollection.AddRange(New DevExpress.XtraGrid.Views.Base.BaseView() {Me.gvData})
         '
@@ -198,10 +187,9 @@ Partial Class FrmItemMaster
         Me.lblItemId.AutoSize = True
         Me.lblItemId.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lblItemId.ForeColor = System.Drawing.Color.Black
-        Me.lblItemId.Location = New System.Drawing.Point(685, 401)
-        Me.lblItemId.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.lblItemId.Location = New System.Drawing.Point(514, 326)
         Me.lblItemId.Name = "lblItemId"
-        Me.lblItemId.Size = New System.Drawing.Size(62, 23)
+        Me.lblItemId.Size = New System.Drawing.Size(49, 18)
         Me.lblItemId.TabIndex = 31
         Me.lblItemId.Text = "ItemId"
         '
@@ -211,27 +199,27 @@ Partial Class FrmItemMaster
         Me.ContextMenuStrip2.ImageScalingSize = New System.Drawing.Size(20, 20)
         Me.ContextMenuStrip2.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ExperttoExcelToolStripMenuItem, Me.RenameFieldToolStripMenuItem, Me.SaveLayoutToolStripMenuItem})
         Me.ContextMenuStrip2.Name = "ContextMenuStrip2"
-        Me.ContextMenuStrip2.Size = New System.Drawing.Size(194, 70)
+        Me.ContextMenuStrip2.Size = New System.Drawing.Size(172, 70)
         '
         'ExperttoExcelToolStripMenuItem
         '
         Me.ExperttoExcelToolStripMenuItem.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ExperttoExcelToolStripMenuItem.Name = "ExperttoExcelToolStripMenuItem"
-        Me.ExperttoExcelToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.ExperttoExcelToolStripMenuItem.Size = New System.Drawing.Size(171, 22)
         Me.ExperttoExcelToolStripMenuItem.Text = "Export to Excel"
         '
         'RenameFieldToolStripMenuItem
         '
         Me.RenameFieldToolStripMenuItem.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.RenameFieldToolStripMenuItem.Name = "RenameFieldToolStripMenuItem"
-        Me.RenameFieldToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.RenameFieldToolStripMenuItem.Size = New System.Drawing.Size(171, 22)
         Me.RenameFieldToolStripMenuItem.Text = "Rename Field"
         '
         'SaveLayoutToolStripMenuItem
         '
         Me.SaveLayoutToolStripMenuItem.Font = New System.Drawing.Font("Verdana", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.SaveLayoutToolStripMenuItem.Name = "SaveLayoutToolStripMenuItem"
-        Me.SaveLayoutToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.SaveLayoutToolStripMenuItem.Size = New System.Drawing.Size(171, 22)
         Me.SaveLayoutToolStripMenuItem.Text = "Save Layout"
         '
         'btnRefresh
@@ -240,13 +228,12 @@ Partial Class FrmItemMaster
         Me.btnRefresh.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnRefresh.Appearance.Options.UseFont = True
         Me.btnRefresh.ImageOptions.Image = CType(resources.GetObject("btnRefresh.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnRefresh.Location = New System.Drawing.Point(1140, 713)
+        Me.btnRefresh.Location = New System.Drawing.Point(855, 574)
         Me.btnRefresh.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
         Me.btnRefresh.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
         Me.btnRefresh.LookAndFeel.UseDefaultLookAndFeel = False
-        Me.btnRefresh.Margin = New System.Windows.Forms.Padding(4)
         Me.btnRefresh.Name = "btnRefresh"
-        Me.btnRefresh.Size = New System.Drawing.Size(120, 39)
+        Me.btnRefresh.Size = New System.Drawing.Size(90, 32)
         Me.btnRefresh.TabIndex = 7
         Me.btnRefresh.Text = "Re&fresh"
         '
@@ -256,13 +243,12 @@ Partial Class FrmItemMaster
         Me.btnExit.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnExit.Appearance.Options.UseFont = True
         Me.btnExit.ImageOptions.Image = CType(resources.GetObject("btnExit.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnExit.Location = New System.Drawing.Point(580, 713)
+        Me.btnExit.Location = New System.Drawing.Point(435, 574)
         Me.btnExit.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
         Me.btnExit.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
         Me.btnExit.LookAndFeel.UseDefaultLookAndFeel = False
-        Me.btnExit.Margin = New System.Windows.Forms.Padding(4)
         Me.btnExit.Name = "btnExit"
-        Me.btnExit.Size = New System.Drawing.Size(107, 39)
+        Me.btnExit.Size = New System.Drawing.Size(80, 32)
         Me.btnExit.TabIndex = 5
         Me.btnExit.Text = "Cl&ose"
         '
@@ -272,13 +258,12 @@ Partial Class FrmItemMaster
         Me.btnCancel.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnCancel.Appearance.Options.UseFont = True
         Me.btnCancel.ImageOptions.Image = CType(resources.GetObject("btnCancel.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnCancel.Location = New System.Drawing.Point(459, 713)
+        Me.btnCancel.Location = New System.Drawing.Point(344, 574)
         Me.btnCancel.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
         Me.btnCancel.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
         Me.btnCancel.LookAndFeel.UseDefaultLookAndFeel = False
-        Me.btnCancel.Margin = New System.Windows.Forms.Padding(4)
         Me.btnCancel.Name = "btnCancel"
-        Me.btnCancel.Size = New System.Drawing.Size(113, 39)
+        Me.btnCancel.Size = New System.Drawing.Size(85, 32)
         Me.btnCancel.TabIndex = 4
         Me.btnCancel.Text = "&Cancel"
         '
@@ -288,13 +273,12 @@ Partial Class FrmItemMaster
         Me.btnDelete.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnDelete.Appearance.Options.UseFont = True
         Me.btnDelete.ImageOptions.Image = CType(resources.GetObject("btnDelete.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnDelete.Location = New System.Drawing.Point(338, 713)
+        Me.btnDelete.Location = New System.Drawing.Point(254, 574)
         Me.btnDelete.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
         Me.btnDelete.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
         Me.btnDelete.LookAndFeel.UseDefaultLookAndFeel = False
-        Me.btnDelete.Margin = New System.Windows.Forms.Padding(4)
         Me.btnDelete.Name = "btnDelete"
-        Me.btnDelete.Size = New System.Drawing.Size(113, 39)
+        Me.btnDelete.Size = New System.Drawing.Size(85, 32)
         Me.btnDelete.TabIndex = 3
         Me.btnDelete.Text = "&Delete"
         '
@@ -304,13 +288,12 @@ Partial Class FrmItemMaster
         Me.btnSave.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnSave.Appearance.Options.UseFont = True
         Me.btnSave.ImageOptions.Image = CType(resources.GetObject("btnSave.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnSave.Location = New System.Drawing.Point(230, 713)
+        Me.btnSave.Location = New System.Drawing.Point(172, 574)
         Me.btnSave.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
         Me.btnSave.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
         Me.btnSave.LookAndFeel.UseDefaultLookAndFeel = False
-        Me.btnSave.Margin = New System.Windows.Forms.Padding(4)
         Me.btnSave.Name = "btnSave"
-        Me.btnSave.Size = New System.Drawing.Size(100, 39)
+        Me.btnSave.Size = New System.Drawing.Size(75, 32)
         Me.btnSave.TabIndex = 2
         Me.btnSave.Text = "&Save"
         '
@@ -320,13 +303,12 @@ Partial Class FrmItemMaster
         Me.btnEdit.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnEdit.Appearance.Options.UseFont = True
         Me.btnEdit.ImageOptions.Image = CType(resources.GetObject("btnEdit.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnEdit.Location = New System.Drawing.Point(122, 713)
+        Me.btnEdit.Location = New System.Drawing.Point(92, 574)
         Me.btnEdit.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
         Me.btnEdit.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
         Me.btnEdit.LookAndFeel.UseDefaultLookAndFeel = False
-        Me.btnEdit.Margin = New System.Windows.Forms.Padding(4)
         Me.btnEdit.Name = "btnEdit"
-        Me.btnEdit.Size = New System.Drawing.Size(100, 39)
+        Me.btnEdit.Size = New System.Drawing.Size(75, 32)
         Me.btnEdit.TabIndex = 1
         Me.btnEdit.Text = "&Edit"
         '
@@ -336,21 +318,20 @@ Partial Class FrmItemMaster
         Me.btnAdd.Appearance.Font = New System.Drawing.Font("Calibri", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnAdd.Appearance.Options.UseFont = True
         Me.btnAdd.ImageOptions.Image = CType(resources.GetObject("btnAdd.ImageOptions.Image"), System.Drawing.Image)
-        Me.btnAdd.Location = New System.Drawing.Point(14, 713)
+        Me.btnAdd.Location = New System.Drawing.Point(10, 574)
         Me.btnAdd.LookAndFeel.SkinName = "Visual Studio 2013 Blue"
         Me.btnAdd.LookAndFeel.Style = DevExpress.LookAndFeel.LookAndFeelStyle.Office2003
         Me.btnAdd.LookAndFeel.UseDefaultLookAndFeel = False
-        Me.btnAdd.Margin = New System.Windows.Forms.Padding(4)
         Me.btnAdd.Name = "btnAdd"
-        Me.btnAdd.Size = New System.Drawing.Size(100, 39)
+        Me.btnAdd.Size = New System.Drawing.Size(75, 32)
         Me.btnAdd.TabIndex = 0
         Me.btnAdd.Text = "&New"
         '
         'FrmItemMaster
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1273, 776)
+        Me.ClientSize = New System.Drawing.Size(955, 609)
         Me.Controls.Add(Me.btnRefresh)
         Me.Controls.Add(Me.btnExit)
         Me.Controls.Add(Me.btnCancel)
@@ -364,6 +345,7 @@ Partial Class FrmItemMaster
         Me.Controls.Add(Me.lblF_LedgerName)
         Me.Controls.Add(Me.gbMainDetail)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
+        Me.Margin = New System.Windows.Forms.Padding(2, 2, 2, 2)
         Me.Name = "FrmItemMaster"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Item Master"

@@ -19,7 +19,7 @@ Public Class FrmLogin
 #End Region
 
 #Region "Declaration"
-    Dim version As String = "(Version: 05.12.25)"
+    Dim version As String = "(Version: 17.01.26)"
     Dim obj As New DBManager
     Dim sql_Query As String
     Dim ds As New Data.DataSet
@@ -140,7 +140,7 @@ Public Class FrmLogin
     End Sub
 
     Public Sub checkHDDSrNumber()
-        If M_DbName.Contains("dbShivShaktiBullion") Then
+        If M_DbName.Contains("dbShivShaktiBullion") Or M_DbName.Contains("Demo") Then
             'Add 18-02-21        
             setVersionAndDate()
             'Do Nothing
@@ -271,7 +271,7 @@ Public Class FrmLogin
 #End Region
 
 #Region "Function"
-Function getMacAddress()
+    Function getMacAddress()
         Dim nics() As NetworkInterface = NetworkInterface.GetAllNetworkInterfaces()
         Return nics(1).GetPhysicalAddress.ToString
     End Function
@@ -542,41 +542,15 @@ Function getMacAddress()
             checkHDDSrNumber()
             '===
             Select Case M_SoftType
-                Case "TAILORING-STD"
-                    If M_DbName <> "dbShivShaktibullion" Then
-                        FrmMDIMain.Text = "Sunrise Tailoring Software - [" & txtUserName.Text & " @ " & cmbDept.Text & "] " & version
-                    Else
-                        FrmMDIMain.Text = "Sunrise Tailoring Software (Demo Version) - [" & txtUserName.Text & " @ " & cmbDept.Text & "] " & version
-                    End If
-                    Exit Select
-                Case "TAILORING-LITE"
-                    If M_DbName <> "dbShivShaktibullion" Then
-                        FrmMDIMain.Text = "Sunrise Tailoring Software (Lite) - [" & txtUserName.Text & " @ " & cmbDept.Text & "] " & version
-                    Else
-                        FrmMDIMain.Text = "Sunrise Tailoring Software (Lite) (Demo Version) - [" & txtUserName.Text & " @ " & cmbDept.Text & "] " & version
-                    End If
-                    Exit Select
                 Case "ERP"
                     Select Case M_DbName
-                        Case "dbSTE_SunriseLive"
+                        Case "dbShivShaktiBullion"
                             FrmMDIMain.Text = "Sunrise ERP - [" & txtUserName.Text & "] " & version
                             Exit Select
                         Case Else
-                            If M_DbName <> "dbShivShaktibullion" Then
-                                FrmMDIMain.Text = "Sunrise Tailoring ERP - [" & txtUserName.Text & " @ " & cmbDept.Text & "] " & version
-                            Else
-                                FrmMDIMain.Text = "Sunrise Tailoring ERP (Demo Version) - [" & txtUserName.Text & " @ " & cmbDept.Text & "] " & version
-                            End If
+                            FrmMDIMain.Text = "Sunrise ERP (Demo Version) - [" & txtUserName.Text & "] " & version
                             Exit Select
                     End Select
-                    Exit Select
-                Case "SALES"
-                    If M_DbName <> "dbShivShaktibullion" Then
-                        FrmMDIMain.Text = "Sunrise Billing Software - [" & txtUserName.Text & " @ " & cmbDept.Text & "] " & version
-                    Else
-                        FrmMDIMain.Text = "Sunrise Billing Software (Demo Version) - [" & txtUserName.Text & " @ " & cmbDept.Text & "] " & version
-                    End If
-                    Exit Select
             End Select
 
             If DateDiff(DateInterval.Day, Today, M_MaxDate) < 15 Then
@@ -598,7 +572,6 @@ Function getMacAddress()
 
             Me.Hide()
             FrmMDIMain.Show()
-            'FrmAI.Show()
         Else
             txtUserName.Focus()
         End If
@@ -642,20 +615,20 @@ Function getMacAddress()
         ''Add 18-02-21        
         'setVersionAndDate()
 
-        Select Case M_SoftType
-            Case "TAILORING-STD"
-                Me.Text = "Sunrise Tailoring Software [User Login]"
-                Exit Select
-            Case "TAILORING-LITE"
-                Me.Text = "Sunrise Tailoring Software (Lite) [User Login]"
-                Exit Select
-            Case "ERP"
-                Me.Text = "Sunrise Tailoring ERP [User Login]"
-                Exit Select
-            Case "SALES"
-                Me.Text = "Sunrise Billing Software [User Login]"
-                Exit Select
-        End Select
+        'Select Case M_SoftType
+        '    Case "TAILORING-STD"
+        '        Me.Text = "Sunrise Tailoring Software [User Login]"
+        '        Exit Select
+        '    Case "TAILORING-LITE"
+        '        Me.Text = "Sunrise Tailoring Software (Lite) [User Login]"
+        '        Exit Select
+        '    Case "ERP"
+        '        Me.Text = "Sunrise Tailoring ERP [User Login]"
+        '        Exit Select
+        '    Case "SALES"
+        '        Me.Text = "Sunrise Billing Software [User Login]"
+        '        Exit Select
+        'End Select
 
         'Comment 12/12/2024 Bcz If Connectionstring Not Proper So Login Screen not show
         '    Dim softUpDate As String = "2108"
@@ -954,6 +927,10 @@ Function getMacAddress()
 
     Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
         ContextMenuStrip1.Show()
+    End Sub
+
+    Private Sub QueryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles QueryToolStripMenuItem.Click
+        FrmRunQuery.Show()
     End Sub
 
     Private Sub txtConfirm_KeyPress(ByVal sender As System.Object, ByVal e As System.Windows.Forms.KeyPressEventArgs)
