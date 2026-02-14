@@ -330,6 +330,10 @@ Public Class FrmMDIMain
 
     End Sub
 
+    Private Sub MappingDetailToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles MappingDetailToolStripMenuItem.Click
+
+    End Sub
+
 #Region "Utility Menu Item Click Events"
 
     Private Sub UserRightsToolStripMenuItem_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles UserRightsToolStripMenuItem.Click
