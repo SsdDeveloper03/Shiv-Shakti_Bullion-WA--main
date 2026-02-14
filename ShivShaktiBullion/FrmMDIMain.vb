@@ -326,6 +326,10 @@ Public Class FrmMDIMain
         FrmStockTransactions.Activate()
     End Sub
 
+    Private Sub MappingEntryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles MappingEntryToolStripMenuItem.Click
+
+    End Sub
+
 #Region "Utility Menu Item Click Events"
 
     Private Sub UserRightsToolStripMenuItem_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles UserRightsToolStripMenuItem.Click
